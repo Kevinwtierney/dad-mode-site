@@ -53,9 +53,20 @@ The `.nojekyll` file tells Pages to serve the files as they are.
 
 No files on the site need to change.
 
-## Waitlist (Supabase, free)
+## Waitlist: Google Sheet (free, recommended for now)
 
-Until Supabase is set up, the form opens a pre-filled email to the support address. To store sign-ups instead:
+Sign-ups go into a Google Sheet in the Tierney Designs Google Workspace.
+
+1. In Google Drive, create a Sheet named **Dad Mode waitlist**.
+2. In the Sheet: **Extensions > Apps Script**. Delete the sample code, paste all of `tools/waitlist-apps-script.gs`, and click Save.
+3. **Deploy > New deployment**, click the gear and pick **Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Click **Deploy**, then allow access when Google asks.
+4. Copy the **Web app URL** (ends in `/exec`) into `waitlistScriptUrl` in `assets/config.js`, and push.
+
+New sign-ups appear as rows (email, date, which form). Duplicates are skipped. If you edit the script later, use **Deploy > Manage deployments > Edit > Version: New version** so the URL stays the same.
+
+## Waitlist: Supabase (alternative)
+
+If `waitlistScriptUrl` is empty and Supabase is set, sign-ups go to Supabase. If neither is set, the form opens a pre-filled email to the support address.
 
 1. Create a free project at supabase.com (the same one the app's leaderboard will use).
 2. In **SQL Editor**, run:
