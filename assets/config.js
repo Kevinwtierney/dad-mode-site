@@ -4,8 +4,12 @@ window.DADMODE = {
   // (those pages have the address written in, so search-and-replace it there too).
   supportEmail: "kevin@tierneydesignsco.com",
 
-  // Waitlist storage (Supabase, free tier). Leave blank until the project exists:
-  // the form then opens an email to supportEmail instead.
+  // Waitlist storage, option 1 (used first if set): a Google Sheet via Apps Script.
+  // Paste the Web app URL from tools/waitlist-apps-script.gs setup (ends in /exec).
+  waitlistScriptUrl: "",
+
+  // Waitlist storage, option 2: Supabase (free tier). If neither option is set,
+  // the form opens an email to supportEmail instead.
   // See website/README.md for the one-time table setup.
   supabaseUrl: "",      // e.g. "https://abcd1234.supabase.co"
   supabaseAnonKey: ""   // the public "anon" key, safe to publish (row-level security limits it to inserts)
