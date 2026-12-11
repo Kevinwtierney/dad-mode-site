@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Dad Mode</title>
+  <meta name="description" content="How Dad Mode handles your data. Your Apple Health data stays on your iPhone.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/icon.svg" alt="">Dad Mode</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../privacy/" aria-current="page">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="doc">
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: December 11, 2026</p>
+
+      <div class="callout"><p><strong>The short version:</strong> Dad Mode reads your Apple Health data on your iPhone and does all the scoring there. Your workouts, heart rate, body measurements and food log are not sent to our servers. The only things our server gets are what the leaderboard needs: an anonymous handle, your avatar, your level and your weekly XP. We don't sell data, we don't show ads, and we never use health data for marketing.</p></div>
+
+      <p>This policy explains what the Dad Mode iPhone app (the "app") and this website collect, why, and what choices you have. "Dad Mode", "we" and "us" mean Tierney Designs, the developer of the app. Questions go to <a href="mailto:kevin@tierneydesignsco.com">kevin@tierneydesignsco.com</a>.</p>
+
+      <h2>1. Data that stays on your iPhone</h2>
+      <p>Most of what Dad Mode does happens on your device. We cannot see this data.</p>
+      <h3>Apple Health (HealthKit)</h3>
+      <p>With your permission, the app reads these types from Apple Health: workouts, active energy, steps, heart rate, resting heart rate, body mass (weight), body fat percentage, lean body mass and height. If you log sets in the app's workout logger, the app can also save those workouts to Apple Health. You choose which types to allow, and you can change that anytime in <em>Settings &gt; Health &gt; Data Access &amp; Devices &gt; Dad Mode</em>.</p>
+      <p>The app uses Health data only to score your activity, show your progress and track your goals. Health data is never sent to our servers, never shared with third parties, never used for advertising or marketing, and never stored in iCloud by Dad Mode.</p>
+      <h3>Profile and logs</h3>
+      <p>Your profile (height, weight, age, sex, goal, equipment and weekly plan), your food log and macro targets, your set and rep logs, and your XP history are stored on your iPhone.</p>
+      <h3>iCloud backup</h3>
+      <p>So you don't lose your progress when you get a new phone, the app syncs your game progress (XP, levels, badges, streaks, plans and settings) through your private iCloud account using Apple's CloudKit. That data lives in your own iCloud storage, protected by your Apple Account. We cannot read it. You can turn this off in <em>Settings &gt; [your name] &gt; iCloud</em>.</p>
+
+      <h2>2. Data we receive</h2>
+      <table>
+        <thead><tr><th>What</th><th>Why</th><th>Where it goes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Account identifier.</strong> When you start, the app signs you in with Sign in with Apple. We receive an anonymous identifier from Apple. We do not ask for or store your name or email.</td><td>To keep your leaderboard entry yours and let only you update it.</td><td>Supabase (our database host)</td></tr>
+          <tr><td><strong>Leaderboard profile.</strong> Your handle (randomly generated, like "IronGrillDad42", which you can change), avatar, level, weekly XP and the number of workouts counted that week.</td><td>To run the weekly leaderboard and check that scores stay within the game's daily limits.</td><td>Supabase</td></tr>
+          <tr><td><strong>Food lookups.</strong> When a food isn't in the app's built-in database, the search words you type or the barcode you scan are sent to look it up.</td><td>To find nutrition facts for branded and packaged foods.</td><td>Our server, which asks the USDA FoodData Central database, and Open Food Facts (see section 3)</td></tr>
+          <tr><td><strong>App usage signals.</strong> Anonymous events such as "app opened" or "food logged", with the app version, iOS version and device type.</td><td>To learn which features get used and find problems.</td><td>TelemetryDeck</td></tr>
+          <tr><td><strong>Crash reports.</strong> Only if you have chosen to share analytics with app developers in iOS settings.</td><td>To fix crashes.</td><td>Apple, shown to us in Xcode</td></tr>
+        </tbody>
+      </table>
+      <p>Your weekly XP is a score the app calculates on your phone. It is not your Health data, and the Health data behind it never leaves your phone.</p>
+      <p>We do not store your food searches with your account. We may cache food results (for example, the nutrition facts for a barcode) so the next lookup is faster for everyone.</p>
+
+      <h2>3. Services we use</h2>
+      <ul>
+        <li><strong>Apple</strong> provides Apple Health, Sign in with Apple, iCloud, the App Store and in-app purchases. Apple's handling of your data is covered by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</li>
+        <li><strong>Supabase</strong> hosts our database and small server functions for the leaderboard and food lookups. Data may be stored in the United States.</li>
+        <li><strong>TelemetryDeck</strong> provides privacy-focused app analytics. It doesn't store IP addresses, and any user identifier is hashed on your device before it is sent, so signals can't be tied back to you.</li>
+        <li><strong>USDA FoodData Central</strong> is the U.S. government food database. Our server sends it search words and barcodes, not anything that identifies you.</li>
+        <li><strong>Open Food Facts</strong> is an open food database. When you scan a barcode, the app may look it up there directly, which means Open Food Facts receives the barcode and, like any website, your IP address. See the <a href="https://world.openfoodfacts.org/privacy">Open Food Facts privacy policy</a>.</li>
+      </ul>
+      <p>We do not use advertising networks, data brokers or tracking SDKs, and we do not track you across other companies' apps or websites.</p>
+
+      <h2>4. Purchases</h2>
+      <p>Dad Mode Pro subscriptions are sold and processed by Apple. The app checks your subscription status on your device through Apple's StoreKit. We never receive your payment details. Apple gives us sales reports that do not identify you.</p>
+
+      <h2 id="waitlist">5. This website and the waitlist</h2>
+      <p>This website uses no cookies and no analytics. It is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security, as described in <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+      <p>If you join the waitlist, we store your email address and the date you signed up. We use it only to tell you when Dad Mode launches and, rarely, about major updates. Every email has an unsubscribe link, and you can ask us to delete your address anytime.</p>
+
+      <h2>6. Your choices</h2>
+      <ul>
+        <li><strong>Health access:</strong> turn any data type on or off in <em>Settings &gt; Health &gt; Data Access &amp; Devices &gt; Dad Mode</em>.</li>
+        <li><strong>Leaderboard:</strong> turn on <em>Hide me from leaderboards</em> in the app's settings. Your handle then stops appearing to others.</li>
+        <li><strong>Delete your account:</strong> in the app, go to <em>Settings &gt; Account &gt; Delete account</em>. This deletes your account identifier and leaderboard data from our servers. Data on your phone is removed when you delete the app, and iCloud data can be removed in <em>Settings &gt; [your name] &gt; iCloud</em>.</li>
+        <li><strong>Analytics:</strong> you can turn off sharing crash reports in <em>Settings &gt; Privacy &amp; Security &gt; Analytics &amp; Improvements</em>.</li>
+      </ul>
+
+      <h2>7. How long we keep data</h2>
+      <p>We keep your leaderboard profile while your account exists. Weekly scores older than two years may be deleted or kept only as totals. When you delete your account, we delete your server data right away, and any copies in backups are gone within 30 days. Waitlist emails are deleted on request, or within a year after launch if you never install the app.</p>
+
+      <h2>8. Your rights</h2>
+      <p>Depending on where you live (for example, in the EU, UK or California), you may have the right to access, correct, delete or get a copy of your personal data, and to object to or limit how it's used. Because we hold so little, most requests are simple. Email <a href="mailto:kevin@tierneydesignsco.com">kevin@tierneydesignsco.com</a> and we'll respond within 30 days. We don't sell or "share" personal data as California law defines those terms.</p>
+      <p>If you are in the EU or UK, we rely on these legal bases: providing the service you asked for (leaderboard, food lookups, account), your consent (Apple Health access, which you can withdraw in iOS settings), and our legitimate interest in improving the app (anonymous analytics). You can also complain to your local data protection authority.</p>
+
+      <h2>9. Children</h2>
+      <p>Dad Mode is made for adults. It is not directed to children under 13 (or under 16 in the EU and UK), and we don't knowingly collect their data. If you think a child has given us data, email us and we'll delete it.</p>
+
+      <h2>10. Security</h2>
+      <p>Data sent between the app and our servers is encrypted in transit. Our database only lets each account change its own leaderboard entry. No system is perfectly secure, but we keep what we hold small so there is little to lose.</p>
+
+      <h2>11. Not medical care</h2>
+      <p>Dad Mode is a fitness game, not a medical service or a health care provider, and laws such as HIPAA do not apply to it.</p>
+
+      <h2>12. Changes to this policy</h2>
+      <p>If we change this policy, we'll update the date at the top. If a change affects what we collect or how we use it, we'll tell you in the app before it takes effect.</p>
+
+      <h2>13. Contact</h2>
+      <p>Tierney Designs<br>Email: <a href="mailto:kevin@tierneydesignsco.com">kevin@tierneydesignsco.com</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Tierney Designs</span>
+      <nav aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
