@@ -22,13 +22,13 @@ Support email kevin@tierneydesignsco.com, publisher Tierney Designs, governing l
 The Privacy Policy describes the v1 design. If any of these change, update `privacy/index.html` and the App Store privacy label together:
 
 - Health data is read on the phone and never sent to the server or stored in iCloud.
-- The server (Supabase) gets only: Sign in with Apple identifier, handle, avatar, level, weekly XP, workouts counted. No name or email.
-- iCloud sync covers game progress and settings only (App Review guideline 5.1.3(ii) bans personal health information in iCloud).
-- Food lookups: search words and barcodes go to a Supabase function that calls USDA; barcodes may go straight to Open Food Facts.
-- Analytics: TelemetryDeck only. Crash reports via Xcode Organizer.
+- The server (Supabase) gets only: an anonymous account id (session kept in iCloud Keychain), handle, avatar, level, weekly XP, workouts counted, hidden flag. No name, email or Apple ID.
+- iCloud sync covers game progress and settings only (DadProfile, XPEvent, BadgeUnlock) (App Review guideline 5.1.3(ii) bans personal health information in iCloud).
+- Food: search runs on the bundled USDA database (offline); scanned barcodes go straight from the phone to Open Food Facts.
+- Analytics: none yet (add to the policy and privacy label before shipping any). Crash reports via Xcode Organizer.
 - Purchases: StoreKit 2 on device, no server receipt check.
-- Account deletion lives at Settings > Account > Delete account (Apple requires in-app deletion).
-- Settings paths quoted in the Support page (Settings > Leaderboard, Settings > Dad Mode Pro > Restore Purchases) should match the real app.
+- Account deletion lives at Me > Account > Delete account (Apple requires in-app deletion).
+- In-app paths quoted on the Support page (Me > Handle, Me > Game settings > Hide me from leaderboards, Restore Purchases on the Pro screen) should match the real app.
 
 ## Hosting on GitHub Pages (free)
 
@@ -92,3 +92,7 @@ If `waitlistScriptUrl` is empty and Supabase is set, sign-ups go to Supabase. If
 4. See sign-ups in **Table Editor > waitlist**, or export them as CSV for the launch email.
 
 The anon key is meant to be public. Row-level security limits it to inserts on this table, and there is no read policy, so the list can't be downloaded from the site.
+
+## Design
+
+The site uses the app's default Weekend Ops theme (colors from `DMTheme.weekendOps` in the app repo). Fonts are self-hosted, subset WOFF2 copies of the app's Big Shoulders Stencil Display and JetBrains Mono (SIL Open Font License, texts in `assets/fonts/`). The phone on the home page is an HTML mock of the Today tab, so it can be edited when the app changes.
