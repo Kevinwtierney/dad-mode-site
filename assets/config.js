@@ -6,7 +6,7 @@ window.DADMODE = {
 
   // Waitlist storage, option 1 (used first if set): a Google Sheet via Apps Script.
   // Paste the Web app URL from tools/waitlist-apps-script.gs setup (ends in /exec).
-  waitlistScriptUrl: "",
+  waitlistScriptUrl: "https://script.google.com/macros/s/AKfycbzd0oA7MB2-wJJKCKTnIWV2x3y7l5h2hiUm9gs_0wVKaBq9LcBP8__EdbLweraREkKH/exec",
 
   // Waitlist storage, option 2: Supabase (free tier). If neither option is set,
   // the form opens an email to supportEmail instead.
