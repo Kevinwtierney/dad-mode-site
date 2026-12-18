@@ -95,4 +95,8 @@ The anon key is meant to be public. Row-level security limits it to inserts on t
 
 ## Design
 
-The site uses the app's default Weekend Ops theme (colors from `DMTheme.weekendOps` in the app repo). Fonts are self-hosted, subset WOFF2 copies of the app's Big Shoulders Stencil Display and JetBrains Mono (SIL Open Font License, texts in `assets/fonts/`). The phone on the home page is an HTML mock of the Today tab, so it can be edited when the app changes.
+The site uses the app's default Dad Mode theme (near-black, olive hero cards, glowing lime; tokens from `DMTheme.dadMode` in the app repo). Headlines are self-hosted, subset WOFF2 copies of the app's Barlow Condensed (SIL Open Font License, text in `assets/fonts/`); body text is the system font, like the app.
+
+Art comes from the app's asset catalog: the five rank dads (`LevelDads/dad-1..5`) as `assets/img/dad-*.webp`, six badges as `assets/img/badges/*.webp`, and the power-button icon (`brand/icon-power.png`) for the favicon, touch icon and the waitlist icon. `assets/og-image.png` is the 1200x630 share image.
+
+The phone on the home page is an HTML mock of the Today tab (greeting and streak, week strip, mission card with the dad breaking out over the top, Fuel and Steps tiles, floating tab bar with the + button). Edit it in `index.html` when the app changes.
