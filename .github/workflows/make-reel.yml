@@ -1,0 +1,78 @@
+# Makes a Reel from a script in social/reels/ with Runway, and opens a pull request that adds it
+# to the posting queue. Merge the pull request to approve it; the poster picks it up at publish_at.
+name: Make a Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Reel script, e.g. social/reels/dad-mode-activated.json"
+        required: true
+      publish_at:
+        description: "When to post (UTC, e.g. 2026-12-22T17:00:00Z). Leave empty to set it later."
+        required: false
+      mock:
+        description: "Free test with stand-in clips (no Runway credits)"
+        type: boolean
+        default: false
+      max_dollars:
+        description: "Refuse scripts that cost more than this"
+        default: "3"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          pip install --quiet pillow
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Runway clip cache
+        uses: actions/cache@v4
+        with:
+          path: .reel-cache
+          key: reels-${{ hashFiles(inputs.script) }}-${{ github.run_id }}
+          restore-keys: reels-
+      - name: Make the Reel
+        id: make
+        env:
+          RUNWAYML_API_SECRET: ${{ secrets.RUNWAYML_API_SECRET }}
+          SCRIPT: ${{ inputs.script }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
+          MAX_DOLLARS: ${{ inputs.max_dollars }}
+        run: |
+          set -euo pipefail
+          id=$(python3 -c 'import json,os; print(json.load(open(os.environ["SCRIPT"]))["id"])')
+          out="social/queue/$(date -u +%F)-$id"
+          args=(--yes --max-dollars "$MAX_DOLLARS" --out "$out")
+          [ -n "$PUBLISH_AT" ] && args+=(--publish-at "$PUBLISH_AT")
+          ${{ inputs.mock && 'args+=(--mock)' || 'true' }}
+          python3 tools/social/make_reel.py "$SCRIPT" "${args[@]}"
+          echo "out=$out" >> "$GITHUB_OUTPUT"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+      - name: Upload for a quick look
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ steps.make.outputs.id }}
+          path: ${{ steps.make.outputs.out }}
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUT: ${{ steps.make.outputs.out }}
+          ID: ${{ steps.make.outputs.id }}
+        run: |
+          set -euo pipefail
+          branch="reel/$ID-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add "$OUT"
+          git commit -m "Queue Reel: $ID"
+          git push -u origin "$branch"
+          gh pr create --title "Reel: $ID" --body "New Reel from \`${{ inputs.script }}\`. Watch it: open \`$OUT/reel.mp4\` in Files changed (View file), or download the run's artifact. Merge to queue it for Instagram; set \`publish_at\` in \`$OUT/post.json\` first if it's empty." --head "$branch" --base main
