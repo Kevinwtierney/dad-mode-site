@@ -1,0 +1,33 @@
+{
+  "id": "which-dad-are-you",
+  "caption": "Every 10 levels your dad gets a little less dad bod. Rookie Dad, Weekend Warrior, Grill Master, Iron Dad, Dad Mode Legend. Which one are you right now?\n\nFree iPhone beta on TestFlight. Link in bio.\n\n#dadbod #fitdad #dadfitness #gamifiedfitness #levelup",
+  "shots": [
+    {
+      "art": "dad-1",
+      "seconds": 4,
+      "says": "Level one. Rookie Dad. We all start somewhere.",
+      "prompt": "The cartoon dad shrugs and pats his round belly with a sheepish smile.",
+      "text": "Level 1: *Rookie Dad*"
+    },
+    {
+      "art": "dad-1",
+      "last_art": "dad-5",
+      "seconds": 8,
+      "prompt": "The same cartoon dad slowly and smoothly gets fitter: his belly shrinks and his chest and arms grow, same face, same gray tee, a green glow builds behind him.",
+      "text": "Every 10 levels...",
+      "sub": "...a little less dad bod."
+    },
+    {
+      "art": "dad-5",
+      "seconds": 6,
+      "says": "Level forty. Same dad, way less dad bod. Which one are you?",
+      "prompt": "The fit cartoon dad smiles confidently, points at the camera and gives a thumbs up, green light glowing behind him.",
+      "text": "Level 40: *Legend*",
+      "sub": "Which dad are you?"
+    }
+  ],
+  "end": {
+    "title": "Dad *Mode*",
+    "line": "Free beta on TestFlight. Link in bio."
+  }
+}

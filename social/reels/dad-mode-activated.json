@@ -1,0 +1,31 @@
+{
+  "id": "dad-mode-activated",
+  "caption": "The only quiet hour in the house. 5:45 AM, kids asleep, Dad Mode on. Every workout, step and meal earns XP in the app.\n\nFree iPhone beta on TestFlight. Link in bio.\n\n#dadfitness #fitdad #dadlife #homegym #dadworkout",
+  "shots": [
+    {
+      "art": "dad-1",
+      "seconds": 6,
+      "says": "Five forty-five. Kids are asleep. This is the only quiet hour I get.",
+      "prompt": "The sleepy cartoon dad rubs his eyes in a dark, quiet house and talks softly, almost whispering, a dim green light behind him.",
+      "text": "5:45 AM. *Kids asleep.*"
+    },
+    {
+      "art": "dad-1",
+      "seconds": 5,
+      "prompt": "The cartoon dad's eyes snap open, he grins with determination and cracks his knuckles as the green glow behind him gets brighter.",
+      "text": "Dad Mode: *ON*"
+    },
+    {
+      "art": "dad-3",
+      "seconds": 6,
+      "says": "Twenty minutes, done. That's XP before breakfast.",
+      "prompt": "The cartoon dad, a little sweaty and proud, flexes one arm and smiles, green light pulsing behind him.",
+      "text": "*+XP* before breakfast.",
+      "sub": "Workouts, steps and meals all count."
+    }
+  ],
+  "end": {
+    "title": "Dad *Mode*",
+    "line": "Free beta on TestFlight. Link in bio."
+  }
+}

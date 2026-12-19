@@ -1,0 +1,30 @@
+{
+  "id": "century-club",
+  "caption": "100 push-ups in one session unlocks Century Club. There are 37 badges in Dad Mode. Which one would you get first?\n\nFree iPhone beta on TestFlight. Link in bio.\n\n#pushups #dadfitness #fitdad #homeworkout #gamifiedfitness",
+  "shots": [
+    {
+      "art": "dad-4",
+      "seconds": 6,
+      "says": "One hundred push-ups. One session. Let's go.",
+      "prompt": "The cartoon dad takes a deep breath, rolls his shoulders and nods with a determined look, ready to work.",
+      "text": "100 push-ups. *One session.*"
+    },
+    {
+      "art": "badge:century-club",
+      "seconds": 4,
+      "prompt": "The hexagon badge turns slowly and flashes with a bright shine, sparks burst around it.",
+      "text": "Century Club *unlocked*"
+    },
+    {
+      "art": "dad-4",
+      "seconds": 6,
+      "says": "Century Club. Thirty-six more badges to go. Which one would you get first?",
+      "prompt": "The proud cartoon dad smiles, a little sweaty, and raises an eyebrow at the camera.",
+      "text": "37 badges. *Which is first?*"
+    }
+  ],
+  "end": {
+    "title": "Dad *Mode*",
+    "line": "Free beta on TestFlight. Link in bio."
+  }
+}

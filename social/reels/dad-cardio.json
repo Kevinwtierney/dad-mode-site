@@ -1,0 +1,31 @@
+{
+  "id": "dad-cardio",
+  "caption": "Chasing a toddler around the park is cardio. Dad Mode reads your Apple Watch and Apple Health, so every step turns into XP.\n\nFree iPhone beta on TestFlight. Link in bio.\n\n#dadlife #dadfitness #toddlerdad #fitdad #applewatch",
+  "shots": [
+    {
+      "art": "dad-2",
+      "seconds": 6,
+      "says": "I just chased a toddler around the park for twenty minutes.",
+      "prompt": "The cartoon dad is out of breath, wipes sweat from his forehead and laughs while he talks, chest heaving.",
+      "text": "Chased a toddler for *20 minutes*"
+    },
+    {
+      "art": "badge:playground-pro",
+      "seconds": 4,
+      "prompt": "The hexagon badge turns slowly and catches a bright shine, small sparkles pop around it.",
+      "text": "That counts. *+XP*",
+      "sub": "Playground Pro badge unlocked."
+    },
+    {
+      "art": "dad-2",
+      "seconds": 4,
+      "says": "Turns out, that counts. Steps are XP now.",
+      "prompt": "The cartoon dad grins and gives a big thumbs up.",
+      "text": "Steps are *XP* now."
+    }
+  ],
+  "end": {
+    "title": "Dad *Mode*",
+    "line": "Free beta on TestFlight. Link in bio."
+  }
+}
