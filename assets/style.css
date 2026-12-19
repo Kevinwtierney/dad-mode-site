@@ -69,6 +69,12 @@ img, svg { max-width: 100%; }
 .waitlist input[type="email"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
 .btn { display: inline-block; padding: 17px 28px; border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); font: 800 16px/1 var(--font); text-decoration: none; cursor: pointer; box-shadow: 0 0 26px var(--glow), inset 0 -3px 0 rgba(0,0,0,.18); }
 .btn:hover { background: #CBFF5C; color: var(--on-accent); }
+.btn-quiet { background: var(--raised); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.btn-quiet:hover { background: #2C3123; color: var(--text); }
+.beta { margin: 0 0 6px; }
+.beta .btn { font-size: 18px; padding: 20px 32px; }
+.beta-note { margin: 0 0 14px; }
+.cta .beta { margin: 8px 0 22px; }
 .btn[disabled] { opacity: .6; cursor: wait; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-note { font-size: 14px; color: var(--text-2); margin: 12px 0 0; }
