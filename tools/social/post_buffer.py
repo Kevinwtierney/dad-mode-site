@@ -152,6 +152,20 @@ def upload(url, org, name):
     return asset["id"]
 
 
+INSTAGRAM_FIELDS = {}
+
+
+def instagram_metadata(kind, post):
+    meta = {"type": kind, "shouldShareToFeed": True}
+    # Reels are made with Runway, so they carry Instagram's AI label.
+    if kind == "reel" and "isAiGenerated" in INSTAGRAM_FIELDS:
+        meta["isAiGenerated"] = True
+    # "trial_strategy" in post.json: a value of Buffer's InstagramTrialReelGraduationStrategy enum.
+    if kind == "reel" and post.get("trial_strategy") and "trialReelGraduationStrategy" in INSTAGRAM_FIELDS:
+        meta["trialReelGraduationStrategy"] = post["trial_strategy"]
+    return meta
+
+
 CREATE = """mutation($input: CreatePostInput!) { createPost(input: $input) {
   ... on PostActionSuccess { post { id dueAt } }
   ... on MutationError { message } } }"""
@@ -167,7 +181,7 @@ def schedule(folder, post, org, channel, kinds):
             return None
         time.sleep(30)
     due = max(parse(post["publish_at"]), now() + dt.timedelta(minutes=20))
-    kind = "reel" if post["type"] == "reel" else "post"
+    kind = {"reel": "reel", "carousel": "carousel"}.get(post["type"], "post")
     if kind not in kinds:
         die(f"Buffer's Instagram post types are {kinds}; expected '{kind}'.")
     print(f"schedule {folder.name}: {post['type']} with {len(urls)} file(s), due {due:%Y-%m-%d %H:%M} UTC")
@@ -180,7 +194,7 @@ def schedule(folder, post, org, channel, kinds):
     result = gql(CREATE, {"input": {
         "text": post.get("caption", ""), "channelId": channel, "schedulingType": "automatic",
         "mode": "customScheduled", "dueAt": due.strftime("%Y-%m-%dT%H:%M:%S.000Z"), "assets": assets,
-        "metadata": {"instagram": {"type": kind, "shouldShareToFeed": True}}}})["createPost"]
+        "metadata": {"instagram": instagram_metadata(kind, post)}}})["createPost"]
     if result.get("message"):
         die(f"Buffer refused {folder.name}: {result['message']}")
     return result["post"]
@@ -202,6 +216,8 @@ def main():
     org = os.environ.get("BUFFER_ORG_ID") or organization_id()
     channel = instagram_channel(org)
     fields, kinds = instagram_types()
+    global INSTAGRAM_FIELDS
+    INSTAGRAM_FIELDS = fields
     if args.check:
         print(f"organization {org}\ninstagram channel {channel}\ninstagram fields {fields}\npost types {kinds}")
         return
