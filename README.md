@@ -100,3 +100,7 @@ The site uses the app's default Dad Mode theme (near-black, olive hero cards, gl
 Art comes from the app's asset catalog: the five rank dads (`LevelDads/dad-1..5`) as `assets/img/dad-*.webp`, six badges as `assets/img/badges/*.webp`, and the power-button icon (`brand/icon-power.png`) for the favicon, touch icon and the waitlist icon. `assets/og-image.png` is the 1200x630 share image.
 
 The phone on the home page is an HTML mock of the Today tab (greeting and streak, week strip, mission card with the dad breaking out over the top, Fuel and Steps tiles, floating tab bar with the + button). Edit it in `index.html` when the app changes.
+
+## Cache busting
+
+Pages link `style.css`, `config.js` and `waitlist.js` with a `?v=YYYYMMDD` query. When you change one of those files, bump the date in every HTML file (`grep -rn "?v=" --include=*.html .`). Otherwise visitors whose browser cached the old file will see the new pages with old styles.
