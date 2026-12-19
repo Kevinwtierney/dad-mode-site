@@ -5,9 +5,8 @@ Everything runs in GitHub Actions on this repository. Nothing needs a Mac.
 ```
 social/reels/<id>.json      Reel scripts (shots, prompts, on-screen text, caption)
 social/queue/<folder>/      Posts waiting to go out: post.json + media (served by GitHub Pages)
-social/posted/<folder>/     Posts already on Instagram, with posted.json (link, time)
 tools/social/make_reel.py   Script -> Runway clips -> finished 1080x1920 Reel in the queue
-tools/social/post_instagram.py  Posts the next due queue item through Instagram's API
+tools/social/post_buffer.py  Hands queued posts to Buffer, which publishes them on Instagram
 ```
 
 ## How a post goes out
@@ -18,8 +17,9 @@ tools/social/post_instagram.py  Posts the next due queue item through Instagram'
    Tick "mock" for a free test with stand-in clips. The run opens a pull request with the Reel.
 2. **Approve it.** Watch `reel.mp4` in the pull request, check `publish_at` in `post.json`, and merge.
    Carousels and images go in the queue the same way: a folder with JPEGs and a `post.json`.
-3. **It posts itself.** **Instagram post** runs every hour. It posts the oldest item whose
-   `publish_at` has passed, at most one post every 20 hours, then moves the folder to `social/posted/`.
+3. **It posts itself.** Merging runs **Schedule posts**, which uploads the media to Buffer and schedules
+   the post for `publish_at`. Buffer publishes it on Instagram at that time. A `buffer.json` in the folder
+   marks it as scheduled. To change a scheduled post, edit or delete it in Buffer.
 
 `post.json`:
 
@@ -32,19 +32,20 @@ tools/social/post_instagram.py  Posts the next due queue item through Instagram'
 
 ## One-time setup
 
-1. **Instagram account:** in the app, Settings > Account type and tools > switch to a Professional account (Creator).
-2. **Meta app and token:** at developers.facebook.com, create an app, add the Instagram product, open
-   "API setup with Instagram business login", add your Instagram account, and click **Generate token**.
-3. **Repository secrets** (Settings > Secrets and variables > Actions > New repository secret):
-   - `IG_TOKEN`: the Instagram token from step 2.
+No Facebook account is needed: Buffer connects to Instagram with the Instagram login.
+
+1. **Instagram:** a Creator or Business account (done for @dadmode.app).
+2. **Buffer:** sign up at buffer.com (the free plan is enough), then Channels > Connect Instagram >
+   Professional, and log in as @dadmode.app.
+3. **Buffer API key:** publish.buffer.com/settings/api > create a key.
+4. **Repository secrets** (Settings > Secrets and variables > Actions > New repository secret):
+   - `BUFFER_API_KEY`: the key from step 3.
    - `RUNWAYML_API_SECRET`: your Runway API key (the same one runway_art.py uses).
-   - `SECRETS_PAT`: a fine-grained GitHub token for this repository only, with "Secrets: Read and write".
-     The weekly **Renew Instagram token** workflow uses it, because Instagram tokens expire after 60 days.
-4. **Let Actions open pull requests:** Settings > Actions > General > Workflow permissions > tick
+5. **Let Actions open pull requests:** Settings > Actions > General > Workflow permissions > tick
    "Allow GitHub Actions to create and approve pull requests".
-5. **Test, then switch on:** Actions > **Instagram post** > Run workflow with "dry run" ticked. It signs in and
-   checks the next post without posting. When it looks right, add the repository **variable**
-   `INSTAGRAM_AUTOPOST` = `on` (Settings > Secrets and variables > Actions > Variables). Set it to `off` to pause.
+6. **Test, then switch on:** Actions > **Schedule posts** > Run workflow with mode `check` (signs in and
+   lists the Instagram channel), then `dry_run`. When it looks right, add the repository **variable**
+   `INSTAGRAM_AUTOPOST` = `on` and run it with `run`. Set the variable to `off` to pause.
 
 ## Notes
 
@@ -54,6 +55,6 @@ tools/social/post_instagram.py  Posts the next due queue item through Instagram'
   a little between Reels.
 - API posts can't use Instagram's trending sounds. Add licensed background music with `--music file.mp3`
   (it plays at a quarter volume under the dad's voice), or post a Reel yourself for a trending sound.
-- GitHub pauses scheduled workflows in a repository with no commits for 60 days. Each post commits, so
-  this only matters if the queue runs dry for two months.
+- Buffer's free plan holds 10 scheduled posts per channel at a time. Only posts due in the next 14 days
+  are handed over; later ones go out on a later run.
 - Runway clips are cached between runs, so rerunning a failed Reel doesn't pay for finished shots.

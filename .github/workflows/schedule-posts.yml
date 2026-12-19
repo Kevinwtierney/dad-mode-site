@@ -1,0 +1,48 @@
+# Hands queued posts (social/queue/) to Buffer, which publishes them on Instagram at publish_at.
+# Off until the repository variable INSTAGRAM_AUTOPOST is set to "on".
+name: Schedule posts
+
+on:
+  push:
+    branches: [main]
+    paths: ["social/queue/**"]
+  schedule:
+    - cron: "15 */6 * * *"   # every 6 hours, as a catch-up
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = sign in and list channels; dry_run = show what would be scheduled; run = schedule"
+        type: choice
+        options: [check, dry_run, run]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: schedule-posts
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schedule on Buffer
+        id: post
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
+          SITE_URL: https://kevinwtierney.github.io/dad-mode-site
+          INSTAGRAM_AUTOPOST: ${{ vars.INSTAGRAM_AUTOPOST }}
+          DRY_RUN: ${{ inputs.mode == 'dry_run' && '1' || '0' }}
+        run: python3 tools/social/post_buffer.py ${{ inputs.mode == 'check' && '--check' || '' }}
+      - name: Record it
+        if: steps.post.outputs.scheduled != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/queue
+          git commit -m "Scheduled on Buffer: ${{ steps.post.outputs.scheduled }}"
+          git pull --rebase -q && git push
