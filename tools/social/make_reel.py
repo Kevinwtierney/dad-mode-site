@@ -24,12 +24,14 @@ Script file format (JSON):
     "shots": [
       {"art": "dad-1", "prompt": "the cartoon dad yawns ...", "seconds": 5,
        "text": "5:45 AM. *Kids asleep.*", "sub": "optional smaller line"},
+      {"art": "dad-1", "says": "Kids are asleep. Dad Mode: on.", "prompt": "...", "seconds": 6, "text": "..."},
       {"art": "dad-1", "last_art": "dad-5", "prompt": "...", "seconds": 8, "text": "..."}
     ],
     "end": {"title": "Dad *Mode*", "line": "Free beta on TestFlight. Link in bio."}
   }
   art: dad-1 to dad-5, badge:<badge id>, or icon. Words between *stars* are drawn in lime.
   last_art: makes a morph from art to last_art (uses a first-and-last-frame model).
+  says: a line the dad speaks on camera, lip-synced, with sound (uses veo3.1_fast; 4, 6 or 8 s).
   model: optional, gen4_turbo by default (cheapest); gen4.5 for higher quality.
 """
 import argparse
@@ -72,9 +74,16 @@ MODELS = {
     "gen4_turbo": {"per_second": 5, "ratio": "720:1280", "keyframes": False},
     "gen4.5": {"per_second": 12, "ratio": "720:1280", "keyframes": False},
     "gemini_omni_flash_1.2": {"per_second": 10, "ratio": "1080:1920", "keyframes": True, "per_frame": 1},
+    # Makes sound with the picture, including lip-synced speech. Durations 4, 6 or 8 only.
+    "veo3.1_fast": {"per_second": 15, "ratio": "720:1280", "keyframes": False, "audio": True, "durations": (4, 6, 8)},
+    "veo3.1": {"per_second": 40, "ratio": "720:1280", "keyframes": False, "audio": True, "durations": (4, 6, 8)},
 }
 DEFAULT_MODEL = "gen4_turbo"
 MORPH_MODEL = "gemini_omni_flash_1.2"
+TALK_MODEL = "veo3.1_fast"
+# One fixed voice description, so the dad sounds as alike as possible from Reel to Reel.
+VOICE = ("a warm, friendly, slightly tired but upbeat American dad in his late thirties, medium-low voice, "
+         "dry humor, clear and unhurried")
 STYLE = (" Keep the exact cartoon art style, face, colors and dark background of the start image."
          " Smooth, simple motion. No text, no words, no logos appear.")
 
@@ -259,9 +268,15 @@ def jpeg_uri(image):
 
 
 def shot_model(shot):
-    model = shot.get("model") or (MORPH_MODEL if shot.get("last_art") else DEFAULT_MODEL)
+    model = shot.get("model") or (MORPH_MODEL if shot.get("last_art") else
+                                  TALK_MODEL if shot.get("says") else DEFAULT_MODEL)
     if model not in MODELS:
         die(f"Unknown model {model}. Use one of: {', '.join(MODELS)}")
+    if shot.get("says") and not MODELS[model].get("audio"):
+        die(f"{model} can't make speech. Leave model out to use {TALK_MODEL}.")
+    durations = MODELS[model].get("durations")
+    if durations and int(shot["seconds"]) not in durations:
+        die(f"{model} shots must be {', '.join(map(str, durations))} seconds long.")
     if shot.get("last_art") and not MODELS[model]["keyframes"]:
         die(f"{model} can't do a morph (last_art). Leave model out to use {MORPH_MODEL}.")
     return model
@@ -273,15 +288,22 @@ def shot_cents(shot):
 
 
 def shot_key(shot):
-    raw = json.dumps({k: shot.get(k) for k in ("art", "last_art", "prompt", "seconds", "model")}, sort_keys=True)
+    raw = json.dumps({k: shot.get(k) for k in ("art", "last_art", "prompt", "seconds", "model", "says")}, sort_keys=True)
     return hashlib.sha256(raw.encode()).hexdigest()[:16]
 
 
 def request_body(shot, first, last):
     model = shot_model(shot)
     spec = MODELS[model]
-    body = {"model": model, "promptText": (shot["prompt"] + STYLE)[:1000],
+    prompt = shot["prompt"]
+    if shot.get("says"):
+        prompt += (f' He looks into the camera and says, with natural lip sync, in the voice of {VOICE}: '
+                   f'"{shot["says"]}" Light matching sound effects, no music.')
+    style = STYLE.replace("No text, no words", "No text on screen, no written words")
+    body = {"model": model, "promptText": (prompt + style)[:1000],
             "ratio": spec["ratio"], "duration": int(shot["seconds"])}
+    if spec.get("audio"):
+        body["audio"] = True
     if last is not None:
         body["promptImage"] = [{"uri": jpeg_uri(first), "position": "first"},
                                {"uri": jpeg_uri(last), "position": "last"}]
@@ -334,6 +356,7 @@ def runway_clips(shots, frames, lasts, work):
 
 
 def mock_clips(shots, frames, work):
+    """Free stand-ins: a slow zoom on each start frame, with a tone where the dad would talk."""
     paths = []
     for i, (shot, frame) in enumerate(zip(shots, frames)):
         src = work / f"mock-{i}.png"
@@ -343,6 +366,11 @@ def mock_clips(shots, frames, work):
         run(["ffmpeg", "-y", "-loop", "1", "-i", src, "-vf",
              f"scale=2160:3840,zoompan=z='1+0.0015*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}",
              "-frames:v", n, "-pix_fmt", "yuv420p", out])
+        if shot.get("says"):
+            voiced = work / f"mock-{i}-a.mp4"
+            run(["ffmpeg", "-y", "-i", out, "-f", "lavfi", "-i", f"sine=frequency=220:duration={shot['seconds']}",
+                 "-map", "0:v", "-map", "1:a", "-af", "volume=0.15", "-c:v", "copy", *AUDIO_OUT, voiced])
+            out = voiced
         paths.append(out)
     return paths
 
@@ -356,33 +384,51 @@ def run(cmd):
         die("ffmpeg failed:\n" + result.stderr[-1500:])
 
 
+AUDIO_OUT = ["-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
+SILENCE = ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
+
+
+def has_audio(path):
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                            "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    return bool(probe.stdout.strip())
+
+
 def segment(clip, overlay_png, seconds, out):
-    """One shot: the clip scaled to 1080x1920 (cropped, not stretched), the headline fading in."""
+    """One shot: the clip scaled to 1080x1920 (cropped, not stretched), the headline fading in.
+    Keeps the clip's own sound (speech, effects) when it has any; otherwise adds silence."""
     vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,"
           f"tpad=stop_mode=clone:stop_duration=5[v];"
           f"[1:v]format=rgba,fade=t=in:st=0.15:d=0.35:alpha=1[t];"
           f"[v][t]overlay=0:0:shortest=0[o]")
-    run(["ffmpeg", "-y", "-i", clip, "-loop", "1", "-i", overlay_png, "-filter_complex", vf,
-         "-map", "[o]", "-t", seconds, "-r", FPS, "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-         "-pix_fmt", "yuv420p", "-an", out])
+    if has_audio(clip):
+        audio_in, audio_map = [], ["-map", "0:a", "-af", "apad"]
+    else:
+        audio_in, audio_map = SILENCE, ["-map", "2:a"]
+    run(["ffmpeg", "-y", "-i", clip, "-loop", "1", "-i", overlay_png, *audio_in, "-filter_complex", vf,
+         "-map", "[o]", *audio_map, "-t", seconds, "-r", FPS, "-c:v", "libx264", "-preset", "medium",
+         "-crf", "19", "-pix_fmt", "yuv420p", *AUDIO_OUT, out])
 
 
 def still_segment(png, seconds, out):
-    run(["ffmpeg", "-y", "-loop", "1", "-i", png, "-vf", f"fps={FPS},fade=t=in:st=0:d=0.3,format=yuv420p",
-         "-t", seconds, "-c:v", "libx264", "-preset", "medium", "-crf", "19", out])
+    run(["ffmpeg", "-y", "-loop", "1", "-i", png, *SILENCE, "-vf", f"fps={FPS},fade=t=in:st=0:d=0.3,format=yuv420p",
+         "-map", "0:v", "-map", "1:a", "-t", seconds, "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+         *AUDIO_OUT, out])
 
 
 def join(parts, music, out):
     listing = out.parent / "parts.txt"
     listing.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
-    silent = out.parent / "video.mp4"
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", listing, "-c", "copy", silent])
-    # Instagram expects an audio track; use the music file if given, else silence.
-    audio = (["-i", music, "-af", "afade=t=out:st=0:d=0.01"] if music else
-             ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"])
-    run(["ffmpeg", "-y", "-i", silent, *audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out])
-    silent.unlink()
+    joined = out.parent / "joined.mp4"
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", listing, "-c", "copy", joined])
+    if music:
+        # Music sits under the dad's voice at a quarter volume.
+        run(["ffmpeg", "-y", "-i", joined, "-stream_loop", "-1", "-i", music, "-filter_complex",
+             "[1:a]volume=0.25[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]",
+             "-map", "0:v", "-map", "[a]", "-c:v", "copy", *AUDIO_OUT, "-movflags", "+faststart", out])
+    else:
+        run(["ffmpeg", "-y", "-i", joined, "-c", "copy", "-movflags", "+faststart", out])
+    joined.unlink()
     listing.unlink()
 
 

@@ -13,7 +13,8 @@ tools/social/post_instagram.py  Posts the next due queue item through Instagram'
 ## How a post goes out
 
 1. **Make it.** Actions > **Make a Reel** > Run workflow, with a script such as
-   `social/reels/dad-mode-activated.json`. It costs about $0.65 to $1.20 in Runway credits per Reel.
+   `social/reels/dad-mode-activated.json`. It costs about $1.70 to $2.30 in Runway credits per Reel
+   (talking shots use Veo 3.1 Fast at about $0.15 a second; silent shots use Gen-4 Turbo at $0.05).
    Tick "mock" for a free test with stand-in clips. The run opens a pull request with the Reel.
 2. **Approve it.** Watch `reel.mp4` in the pull request, check `publish_at` in `post.json`, and merge.
    Carousels and images go in the queue the same way: a folder with JPEGs and a `post.json`.
@@ -48,9 +49,11 @@ tools/social/post_instagram.py  Posts the next due queue item through Instagram'
 ## Notes
 
 - Media in `social/queue/` is public on the website as soon as it is merged, a little before it posts.
-- API posts can't use Instagram's trending sounds. Reels go out with silence unless a script run gets
-  `--music file.mp3` (use only music you're licensed for). Adding a sound by hand later isn't possible
-  through the API, so post a Reel yourself if you want a trending sound on it.
+- The dad talks: a shot with `"says": "..."` gets a lip-synced line and sound effects from Veo 3.1 Fast.
+  The voice is described the same way every time (VOICE in make_reel.py), but the model can still drift
+  a little between Reels.
+- API posts can't use Instagram's trending sounds. Add licensed background music with `--music file.mp3`
+  (it plays at a quarter volume under the dad's voice), or post a Reel yourself for a trending sound.
 - GitHub pauses scheduled workflows in a repository with no commits for 60 days. Each post commits, so
   this only matters if the queue runs dry for two months.
 - Runway clips are cached between runs, so rerunning a failed Reel doesn't pay for finished shots.
