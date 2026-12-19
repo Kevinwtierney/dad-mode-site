@@ -181,7 +181,8 @@ def schedule(folder, post, org, channel, kinds):
             return None
         time.sleep(30)
     due = max(parse(post["publish_at"]), now() + dt.timedelta(minutes=20))
-    kind = {"reel": "reel", "carousel": "carousel"}.get(post["type"], "post")
+    # Buffer takes several images as an Instagram "post" (it refuses the "carousel" type).
+    kind = "reel" if post["type"] == "reel" else "post"
     if kind not in kinds:
         die(f"Buffer's Instagram post types are {kinds}; expected '{kind}'.")
     print(f"schedule {folder.name}: {post['type']} with {len(urls)} file(s), due {due:%Y-%m-%d %H:%M} UTC")
