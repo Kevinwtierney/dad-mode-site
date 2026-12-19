@@ -1,0 +1,12 @@
+{
+  "type": "reel",
+  "media": [
+    "reel.mp4"
+  ],
+  "cover": "cover.jpg",
+  "caption": "Santa works one night a year. Dads work all 365. Merry Christmas to every dad building a bike at midnight.\n\nFree iPhone beta on TestFlight. Link in bio.\n\n#christmaseve #dadlife #fitdad #dadfitness #merrychristmas",
+  "publish_at": null,
+  "trial": false,
+  "source": "social/reels/christmas-eve.json",
+  "mock": false
+}
