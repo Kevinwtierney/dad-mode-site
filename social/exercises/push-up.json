@@ -1,7 +1,7 @@
 {
   "id": "push-up",
   "hook": "You're doing push-ups *wrong*",
-  "name": "Push-*up*",
+  "name": "The *push-up*",
   "top": "pose-push-up-top",
   "bottom": "pose-push-up-bottom",
   "bottom_scale": 1.0,

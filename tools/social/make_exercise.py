@@ -155,7 +155,7 @@ class Scene:
                 ImageDraw.Draw(frame).text((W // 2, 430), f"{i + 1}/{n}", font=font("bold", 56),
                                            fill=(*LIME, int(255 * a)), anchor="mm")
                 self.headline(frame, ex["cues"][i], 480, size=104, alpha=a)
-            self.chip(frame, f"Rep {rep}", 190, 1200, alpha=fade_out, scale=0.9)
+            self.chip(frame, f"Rep {rep}", W - 200, 980, alpha=fade_out, scale=0.9)
         elif t < MAP_END:
             local = t - CUES_END
             self.headline(frame, "What it *works*", 250, size=130, alpha=ease(local / 0.3))
