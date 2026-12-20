@@ -49,8 +49,8 @@ class Scene:
         self.ex = ex
         self.bg = glow_background(cy=int(H * 0.62), radius=820, strength=0.20).convert("RGBA")
         top = load(ex["top"])
-        scale = DAD_H / top.height
-        self.top = top.resize((round(top.width * scale), DAD_H), Image.LANCZOS)
+        scale = min(DAD_H / top.height, 960 / top.width)
+        self.top = top.resize((round(top.width * scale), round(top.height * scale)), Image.LANCZOS)
         bottom = load(ex["bottom"])
         s2 = scale * ex.get("bottom_scale", 1.0) * 1024 / max(1, 1024)
         self.bottom = bottom.resize((round(bottom.width * s2), round(bottom.height * s2)), Image.LANCZOS)
