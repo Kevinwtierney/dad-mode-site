@@ -83,19 +83,66 @@ def generate(spec, prompt, refs):
             return task.get("failure") or task.get("status")
 
 
+VIDEO_MODELS = {"gemini_omni_flash_1.2": {"per_second": 10, "per_frame": 1, "ratio": "1080:1920"},
+                "gen4_turbo": {"per_second": 5, "per_frame": 0, "ratio": "720:1280"}}
+
+
+def image_uri(path):
+    image = Image.open(path).convert("RGB")
+    buf = io.BytesIO()
+    image.save(buf, "JPEG", quality=90)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def video_cents(img):
+    m = VIDEO_MODELS[img.get("model", "gemini_omni_flash_1.2")]
+    return m["per_second"] * img["seconds"] + m["per_frame"] * (2 if img.get("last") else 1)
+
+
+def make_video(img):
+    """Image-to-video. With "last", the model animates from the first frame to the last one."""
+    model = img.get("model", "gemini_omni_flash_1.2")
+    frames = [{"uri": image_uri(img["first"]), "position": "first"}]
+    if img.get("last"):
+        frames.append({"uri": image_uri(img["last"]), "position": "last"})
+    body = {"model": model, "promptText": img["prompt"][:1000], "ratio": VIDEO_MODELS[model]["ratio"],
+            "duration": img["seconds"], "promptImage": frames}
+    task_id = api("POST", "/image_to_video", body)["id"]
+    while True:
+        time.sleep(6)
+        task = api("GET", "/tasks/" + task_id)
+        if task.get("status") == "SUCCEEDED":
+            request = urllib.request.Request(task["output"][0], headers={"User-Agent": "dadmode-art/1.0"})
+            with urllib.request.urlopen(request, timeout=180) as response:
+                return response.read()
+        if task.get("status") in ("FAILED", "CANCELLED"):
+            return f"{task.get('failure') or task.get('status')} [{task.get('failureCode') or 'no code'}]"
+
+
 def main():
     if len(sys.argv) != 2:
         die(__doc__)
     job = json.loads(Path(sys.argv[1]).read_text())
     out = Path(job["out"])
     out.mkdir(parents=True, exist_ok=True)
-    todo = [img for img in job["images"] if not (out / f"{img['name']}.png").exists()]
-    cents = sum(ENGINES[img.get("engine", "seedream")]["cents"] for img in todo)
+    ext = lambda img: "mp4" if img.get("kind") == "video" else "png"
+    todo = [img for img in job["images"] if not (out / f"{img['name']}.{ext(img)}").exists()]
+    cents = sum(video_cents(img) if img.get("kind") == "video" else ENGINES[img.get("engine", "seedream")]["cents"]
+                for img in todo)
     print(f"{len(todo)} new image(s), about ${cents / 100:.2f}.")
     if cents > job.get("max_cents", 100):
         die(f"That's over the job's max_cents ({job.get('max_cents', 100)}). Nothing was made.")
     failed = []
     for img in todo:
+        if img.get("kind") == "video":
+            result = make_video(img)
+            if isinstance(result, bytes):
+                (out / f"{img['name']}.mp4").write_bytes(result)
+                print(f"  done    {img['name']}")
+            else:
+                print(f"  failed  {img['name']}: {result}")
+                failed.append(img["name"])
+            continue
         spec = ENGINES[img.get("engine", "seedream")]
         refs = [out / f"{r[1:]}.png" if r.startswith("@") else Path(r) for r in img.get("refs", [])]
         missing = [str(r) for r in refs if not r.exists()]

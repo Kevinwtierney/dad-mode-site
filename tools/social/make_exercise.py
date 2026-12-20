@@ -176,12 +176,22 @@ def main():
     parser.add_argument("exercise")
     parser.add_argument("--out")
     parser.add_argument("--publish-at")
+    parser.add_argument("--keyframes", action="store_true",
+                        help="write the first/last frames for a Runway rep clip to social/art/workout/")
     parser.add_argument("--preview", action="store_true", help="only write a few still frames")
     args = parser.parse_args()
     ex = json.loads(Path(args.exercise).read_text())
     out = Path(args.out or ROOT / "social" / "queue" / f"{dt.date.today()}-{ex['id']}")
     out.mkdir(parents=True, exist_ok=True)
     scene = Scene(ex)
+    if args.keyframes:
+        for name, img in (("first", scene.top), ("last", scene.bottom)):
+            f = scene.bg.copy()
+            f.alpha_composite(scene.shadow, ((W - 520) // 2, FEET_Y - 38))
+            f.alpha_composite(img, ((W - img.width) // 2, FEET_Y - img.height))
+            f.convert("RGB").save(WORKOUT / f"{ex['id']}-{name}.jpg", quality=92)
+        print("Wrote keyframes")
+        return
     if args.preview:
         for t in (1.0, 3.2, 5.0, 7.0, 9.5, 11.8, 14.0):
             scene.frame(t).save(out / f"still-{t:04.1f}.jpg", quality=88)

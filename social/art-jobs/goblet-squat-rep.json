@@ -1,0 +1,9 @@
+{
+  "out": "social/art/workout",
+  "max_cents": 60,
+  "images": [
+    {"name": "goblet-squat-rep", "kind": "video", "seconds": 4,
+     "first": "social/art/workout/goblet-squat-first.jpg", "last": "social/art/workout/goblet-squat-last.jpg",
+     "prompt": "The cartoon dad holding a kettlebell at his chest smoothly lowers into one deep goblet squat: hips sit back and down between his heels, knees track out over his toes, chest stays up, heels stay flat, the kettlebell stays at his chest. One continuous, controlled, natural movement from standing to the bottom of the squat. His feet stay planted in the same spot. Static camera, no zoom, no cuts. Keep the exact cartoon art style, face, clothes, colors and the dark green glowing background of the start image. No text, no words, no logos."}
+  ]
+}
