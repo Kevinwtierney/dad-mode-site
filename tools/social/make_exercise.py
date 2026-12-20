@@ -23,7 +23,7 @@ from make_reel import (BG, FPS, H, LIME, MUTED, ROOT, TEXT, W, draw_lines, end_c
 
 WORKOUT = ROOT / "social" / "art" / "workout"
 HOOK_END, CUES_END, MAP_END, DOSE_END = 2.6, 8.2, 13.0, 15.4   # seconds
-REP = 1.8            # seconds per rep
+REP = 2.2            # seconds per rep
 END_CARD = 2.5
 DAD_H = 860          # height of the standing dad in the frame
 FEET_Y = 1660
@@ -61,6 +61,22 @@ class Scene:
             maps.append(m.resize((round(m.width * ms), 900), Image.LANCZOS))
         self.maps = maps
         self.shadow = self._shadow()
+        self.clip = self._clip(WORKOUT / f"{ex['id']}-rep.mp4")
+
+    def _clip(self, path, samples=28):
+        """Frames of the Runway rep clip (standing -> bottom), cut where the motion stops."""
+        if not path.exists():
+            return None
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"scale={W}:{H}", "-f", "rawvideo",
+                              "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        size = W * H * 3
+        n = len(raw) // size
+        small = [Image.frombytes("RGB", (W, H), raw[i * size:(i + 1) * size]).resize((54, 96)) for i in range(n)]
+        moving = [sum(abs(a - b) for a, b in zip(small[i].tobytes(), small[i - 1].tobytes())) for i in range(1, n)]
+        peak = max(moving) or 1
+        end = max([i + 1 for i, m in enumerate(moving) if m > 0.12 * peak] or [n - 1])
+        picks = [round(k * end / (samples - 1)) for k in range(samples)]
+        return [Image.frombytes("RGB", (W, H), raw[i * size:(i + 1) * size]).convert("RGBA") for i in picks]
 
     def _shadow(self):
         sh = Image.new("RGBA", (520, 70), (0, 0, 0, 0))
@@ -87,6 +103,15 @@ class Scene:
     def dad(self, frame, t, alpha=1.0):
         # Down for 40% of a rep, hold 10%, up 40%, hold 10%. Swap poses at the bottom half.
         phase = (t % REP) / REP
+        if self.clip:
+            # The clip has its own easing: play it down, hold, play it back up, hold.
+            pos = min(phase / 0.4, 1.0) if phase < 0.5 else max(1 - (phase - 0.5) / 0.4, 0.0)
+            img = self.clip[round(pos * (len(self.clip) - 1))]
+            if alpha < 1:
+                frame.alpha_composite(Image.blend(frame, img, alpha))
+            else:
+                frame.alpha_composite(img)
+            return int(t // REP) + 1, pos
         depth = ease(phase / 0.4) if phase < 0.4 else 1.0 if phase < 0.5 else 1 - ease((phase - 0.5) / 0.4) if phase < 0.9 else 0.0
         img = self.bottom if depth > 0.5 else self.top
         # A little squash so the swap reads as motion.
