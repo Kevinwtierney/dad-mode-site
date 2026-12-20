@@ -1,0 +1,14 @@
+{
+  "out": "social/art/workout",
+  "max_cents": 40,
+  "images": [
+    {"name": "muscle-front-v2", "refs": ["@full-body", "tools/social/art/dad-2.png"],
+     "prompt": "The same dad from the reference images drawn as a fitness-app muscle map figure, front view, standing straight facing the viewer, arms slightly away from his sides, feet shoulder width apart. Keep his face, short dark brown hair and stubble. IMPORTANT: keep his real everyday dad build from the references: average build, a little soft round belly, slightly thick waist, soft chest, normal arms with only light definition. Absolutely NOT a bodybuilder: no six-pack, no big veiny muscles, no V-taper. His body has no t-shirt and is one smooth cool slate blue-gray color, with each muscle group shown only as a soft outlined region over his soft dad shape: chest, shoulders, biceps, forearms, belly/abs area, obliques, quads, inner thighs, shins and calves. He wears short, snug dark charcoal compression shorts that end high on the thigh. Gray running shoes with lime accents and white socks. Clean flat cartoon style with crisp outlines, like a workout app muscle map, no realistic anatomy texture. Whole body visible, centered. Fully transparent background."},
+    {"name": "muscle-back-v2", "refs": ["@muscle-front-v2"],
+     "prompt": "The exact same muscle map dad figure from the reference image, same soft dad build, same slate blue-gray body color, same style, outlines, shoes and hair, but seen from the BACK: standing straight, arms slightly away from his sides. Back muscle groups shown as soft outlined regions: traps, rear shoulders, lats, triceps, lower back, glutes, hamstrings and calves. He wears the same short snug dark charcoal compression shorts, so the glute region is visible as a separate outlined shape on the shorts. Not a bodybuilder. The back of his head shows his short dark brown hair. Whole body visible, centered. Fully transparent background."},
+    {"name": "muscle-front-squat-v2", "refs": ["@muscle-front-v2"],
+     "prompt": "The exact same muscle map dad figure from the reference image, identical pose, build, colors, outlines and style, but the quads and the inner thighs are highlighted in a glowing bright lime green (#B8F23A), and the belly/abs area in a softer lighter lime green. Every other muscle stays slate blue-gray. Whole body visible, centered. Fully transparent background."},
+    {"name": "muscle-back-squat-v2", "refs": ["@muscle-back-v2"],
+     "prompt": "The exact same back-view muscle map dad figure from the reference image, identical pose, build, colors, outlines and style, but the glutes and hamstrings are highlighted in a glowing bright lime green (#B8F23A), and the lower back in a softer lighter lime green. Every other muscle stays slate blue-gray. Whole body visible, centered. Fully transparent background."}
+  ]
+}
