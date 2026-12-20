@@ -64,18 +64,33 @@ class Scene:
         self.clip = self._clip(WORKOUT / f"{ex['id']}-rep.mp4")
 
     def _clip(self, path, samples=28):
-        """Frames of the Runway rep clip (standing -> bottom), cut where the motion stops."""
+        """Frames of the Runway rep clip as one smooth move from standing to the bottom.
+
+        Video models sometimes dip, come back up a little, then go all the way down. So each
+        frame gets a depth (how far the top of the dad has dropped), and for evenly spaced depths
+        the frame closest to it is used, so the rep only ever moves one way."""
         if not path.exists():
             return None
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"scale={W}:{H}", "-f", "rawvideo",
                               "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
         size = W * H * 3
         n = len(raw) // size
-        small = [Image.frombytes("RGB", (W, H), raw[i * size:(i + 1) * size]).resize((54, 96)) for i in range(n)]
-        moving = [sum(abs(a - b) for a, b in zip(small[i].tobytes(), small[i - 1].tobytes())) for i in range(1, n)]
-        peak = max(moving) or 1
-        end = max([i + 1 for i, m in enumerate(moving) if m > 0.12 * peak] or [n - 1])
-        picks = [round(k * end / (samples - 1)) for k in range(samples)]
+
+        def top_edge(i):
+            im = Image.frombytes("RGB", (W, H), raw[i * size:(i + 1) * size]).resize((270, 480))
+            px = im.load()
+            for y in range(200, 480):
+                if sum(1 for x in range(20, 250, 2) if sum(px[x, y]) > 330 or px[x, y][0] > 150) > 3:
+                    return y
+            return 480
+
+        depth = [top_edge(i) for i in range(n)]
+        lo, hi = depth[0], max(depth)
+        picks = []
+        for k in range(samples):
+            target = lo + (hi - lo) * k / (samples - 1)
+            best = min(range(n), key=lambda i: (abs(depth[i] - target), -i))
+            picks.append(best)
         return [Image.frombytes("RGB", (W, H), raw[i * size:(i + 1) * size]).convert("RGBA") for i in picks]
 
     def _shadow(self):
@@ -105,7 +120,7 @@ class Scene:
         phase = (t % REP) / REP
         if self.clip:
             # The clip has its own easing: play it down, hold, play it back up, hold.
-            pos = min(phase / 0.4, 1.0) if phase < 0.5 else max(1 - (phase - 0.5) / 0.4, 0.0)
+            pos = ease(phase / 0.4) if phase < 0.5 else 1 - ease((phase - 0.5) / 0.4)
             img = self.clip[round(pos * (len(self.clip) - 1))]
             if alpha < 1:
                 frame.alpha_composite(Image.blend(frame, img, alpha))
