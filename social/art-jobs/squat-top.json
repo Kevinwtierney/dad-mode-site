@@ -1,0 +1,14 @@
+{
+  "out": "social/art/workout",
+  "max_cents": 10,
+  "images": [
+    {
+      "name": "pose-goblet-squat-top",
+      "refs": [
+        "@pose-goblet-squat",
+        "@full-body"
+      ],
+      "prompt": "The same cartoon dad from the reference images, same face, hair, gray t-shirt, dark shorts, socks, shoes and build, holding the same black kettlebell with both hands close to his chest, standing tall at the TOP of a goblet squat: legs straight, feet a bit wider than shoulder width, toes slightly out, chest up. Same three-quarter side view, same camera angle, same size and same position in the frame as the squatting reference, so the two images line up. Focused, determined expression. Same painted cartoon style. Whole body and kettlebell fully visible. Fully transparent background."
+    }
+  ]
+}
