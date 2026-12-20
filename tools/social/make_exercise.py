@@ -91,7 +91,27 @@ class Scene:
             target = lo + (hi - lo) * k / (samples - 1)
             best = min(range(n), key=lambda i: (abs(depth[i] - target), -i))
             picks.append(best)
-        return [Image.frombytes("RGB", (W, H), raw[i * size:(i + 1) * size]).convert("RGBA") for i in picks]
+        frames = [Image.frombytes("RGB", (W, H), raw[i * size:(i + 1) * size]) for i in picks]
+        return [self._steady(f, frames[0]).convert("RGBA") for f in frames]
+
+    @staticmethod
+    def _steady(frame, ref):
+        """Undo camera drift: line the hands and feet on the floor up with the first frame."""
+        import numpy as np
+        band = (0, FEET_Y - 60, W, FEET_Y + 20)
+        a = np.asarray(ref.crop(band).convert("L").resize((W // 2, 40)), np.float32)
+        b = np.asarray(frame.crop(band).convert("L").resize((W // 2, 40)), np.float32)
+        best = (np.abs(a - b)[:, 40:-40].mean(), 0)
+        for dx in range(-40, 41):
+            d = np.abs(a - np.roll(b, dx, 1))[:, 40:-40].mean()
+            if d < best[0]:
+                best = (d, dx)
+        dx = best[1] * 2
+        if not dx:
+            return frame
+        out = ref.copy()
+        out.paste(frame, (dx, 0))
+        return out
 
     def _shadow(self):
         sh = Image.new("RGBA", (520, 70), (0, 0, 0, 0))
@@ -225,10 +245,23 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     scene = Scene(ex)
     if args.keyframes:
+        import numpy as np
+
+        def floor_row(img, x):
+            """Where the figure touches the floor (bottom 40 px), as a 0/1 row across the frame."""
+            row = np.zeros(W + 400)
+            a = np.asarray(img.getchannel("A").crop((0, img.height - 40, img.width, img.height))).max(0) > 128
+            row[200 + x:200 + x + img.width] = a
+            return row
+        x_top = (W - scene.top.width) // 2
+        ref_row = floor_row(scene.top, x_top)
+        x0 = (W - scene.bottom.width) // 2
+        bottom_x = max(range(x0 - 150, x0 + 151), key=lambda x: (ref_row * floor_row(scene.bottom, x)).sum())
         for name, img in (("first", scene.top), ("last", scene.bottom)):
             f = scene.bg.copy()
             f.alpha_composite(scene.shadow, ((W - 520) // 2, FEET_Y - 38))
-            f.alpha_composite(img, ((W - img.width) // 2, FEET_Y - img.height))
+            x = x_top if img is scene.top else bottom_x
+            f.alpha_composite(img, (x, FEET_Y - img.height))
             f.convert("RGB").save(WORKOUT / f"{ex['id']}-{name}.jpg", quality=92)
         print("Wrote keyframes")
         return

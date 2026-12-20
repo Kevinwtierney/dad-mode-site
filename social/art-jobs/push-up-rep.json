@@ -2,8 +2,14 @@
   "out": "social/art/workout",
   "max_cents": 60,
   "images": [
-    {"name": "push-up-rep", "kind": "video", "seconds": 4,
-     "first": "social/art/workout/push-up-first.jpg", "last": "social/art/workout/push-up-last.jpg",
-     "prompt": "The cartoon dad in a push-up plank smoothly lowers his chest toward the floor in one controlled push-up: elbows bend back at about 45 degrees, his body stays in one straight line from head to heels, his hands and feet stay planted in the same spots. One continuous, natural movement from the top of the push-up to the bottom. Static camera, no zoom, no cuts. Keep the exact cartoon art style, face, clothes, colors and the dark green glowing background of the start image. No text, no words, no logos."}
-  ]
+    {
+      "name": "push-up-rep",
+      "kind": "video",
+      "seconds": 4,
+      "first": "social/art/workout/push-up-first.jpg",
+      "last": "social/art/workout/push-up-last.jpg",
+      "prompt": "The cartoon dad in a push-up plank smoothly lowers his chest toward the floor in one controlled push-up: elbows bend back at about 45 degrees, his body stays in one straight line from head to heels, his hands and feet stay planted in the same spots. One continuous, natural movement from the top of the push-up to the bottom. Locked-off static camera: the frame, the floor, his hands and his feet do not move at all. No zoom, no pan, no cuts. Keep the exact cartoon art style, face, clothes, colors and the dark green glowing background of the start image. No text, no words, no logos."
+    }
+  ],
+  "version": 2
 }
