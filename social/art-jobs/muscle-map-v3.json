@@ -1,0 +1,21 @@
+{
+  "out": "social/art/workout",
+  "max_cents": 40,
+  "images": [
+    {
+      "name": "muscle-front-v3a",
+      "refs": [
+        "@full-body"
+      ],
+      "prompt": "Edit the reference image of this cartoon dad. Keep his exact body shape, proportions, pose, face, hair, belly and soft dad build exactly the same as the reference: same round belly sticking out a little, same soft chest, same arm thickness. Only change: remove the t-shirt, recolor all of his body skin (not his face) to a smooth cool slate blue-gray, and draw thin light outlines on that gray body that divide it into muscle regions (chest, shoulders, biceps, forearms, belly, sides, quads, inner thighs, calves) like a workout app muscle map. Do not add any muscle definition, no six-pack, no extra muscle bulk. Replace his shorts with short, snug dark charcoal compression shorts. Keep the same shoes and socks. Same cartoon style. Whole body visible, centered. Fully transparent background."
+    },
+    {
+      "name": "muscle-front-v3b",
+      "engine": "flare",
+      "refs": [
+        "@full-body"
+      ],
+      "prompt": "Edit the reference image of this cartoon dad. Keep his exact body shape, proportions, pose, face, hair, belly and soft dad build exactly the same as the reference: same round belly sticking out a little, same soft chest, same arm thickness. Only change: remove the t-shirt, recolor all of his body skin (not his face) to a smooth cool slate blue-gray, and draw thin light outlines on that gray body that divide it into muscle regions (chest, shoulders, biceps, forearms, belly, sides, quads, inner thighs, calves) like a workout app muscle map. Do not add any muscle definition, no six-pack, no extra muscle bulk. Replace his shorts with short, snug dark charcoal compression shorts. Keep the same shoes and socks. Same cartoon style. Whole body visible, centered. Fully transparent background."
+    }
+  ]
+}
