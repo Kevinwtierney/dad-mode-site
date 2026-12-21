@@ -346,7 +346,7 @@ def fined_sound():
 
 # ---------- Reel 2: toddler squat ----------
 
-def toddler_frame(scene, art, t, clip=None):
+def toddler_frame(scene, art, t, clips):
     frame = scene.bg.copy()
     kid_h, dad_h = 680, 900
     if t < 1.5:
@@ -357,7 +357,8 @@ def toddler_frame(scene, art, t, clip=None):
     elif t < 4.0:
         lt = t - 1.5
         split(frame)
-        kid(frame, art, 290, lt, clip, kid_h)
+        pos = ease(lt / 1.0) if lt < 1.5 else 1 - ease((lt - 1.5) / 0.8)
+        kid(frame, clips, 290, pos if clips[0] else 1.0, 0.85)
         shadow(frame, 790, FEET, 380)
         place(frame, fit(art["bad"], h=dad_h * 0.8, w=500), 790, FEET)
         headline(frame, "No coach. *No YouTube.*", y=250, size=130, alpha=ease(lt / 0.2))
@@ -366,8 +367,7 @@ def toddler_frame(scene, art, t, clip=None):
     elif t < 8.0:
         lt = t - 4.0
         split(frame)
-        shadow(frame, 290, FEET, 360)
-        place(frame, fit(art["kid_bottom"], h=kid_h * 0.78), 290, FEET)
+        kid(frame, clips, 290, 1.0, 0.85)
         shadow(frame, 790, FEET, 380)
         place(frame, fit(art["bad"], h=dad_h * 0.8, w=500), 790, FEET)
         for k, cue in enumerate(["Heels down", "Hips back", "Chest up"]):
@@ -395,14 +395,9 @@ def toddler_frame(scene, art, t, clip=None):
     elif t < 19.0:
         lt = t - 15.0
         rep_t = lt
-        phase = (rep_t % 2.0) / 2.0
-        depth = ease(phase / 0.4) if phase < 0.4 else 1.0 if phase < 0.5 else 1 - ease((phase - 0.5) / 0.4) if phase < 0.9 else 0.0
-        down = depth > 0.5
-        k = 1 - 0.06 * math.sin(math.pi * depth)
-        shadow(frame, 330, FEET, 460)
-        place(frame, fit(art["dad_bottom" if down else "dad_top"], h=(dad_h * (0.74 if down else 1.0))), 330, FEET, sy=k)
-        shadow(frame, 800, FEET, 320)
-        place(frame, fit(art["kid_bottom" if down else "kid_top"], h=(kid_h * (0.78 if down else 1.0))), 800, FEET, sy=k)
+        pos = rep_pos(rep_t)
+        dad_rep(frame, clips, 320, pos, 0.82)
+        kid(frame, clips, 820, pos if clips[0] else 1.0, 0.95)
         headline(frame, "Basically… *copy the kid.*", y=250, size=140, alpha=ease(lt / 0.2), max_lines=2)
         n = int(rep_t / 2.0)
         local = rep_t - 2.0 * n - 0.85
@@ -411,28 +406,31 @@ def toddler_frame(scene, art, t, clip=None):
                  alpha=1 - clamp((local - 0.6) / 0.3))
     else:
         lt = t - 19.0
-        shadow(frame, W // 2, FEET, 420)
-        if lt < 2.6:
-            place(frame, fit(art["kid_top"], h=kid_h * 1.25), W // 2, FEET, alpha=ease(lt / 0.2))
-        else:
-            place(frame, fit(art["kid_bottom"], h=kid_h * 1.25 * 0.78), W // 2, FEET)
+        pos = ease((lt - 2.1) / 0.8)          # squats at the end, which loops into the opening
+        kid(frame, clips, W // 2, pos if clips[0] else 0.0, 1.2)
         y = headline(frame, "Send this to a dad whose kid *out-squats him*", y=240, size=120, alpha=ease(lt / 0.25))
         headline(frame, "Dad Mode · free beta · link in bio", y=y + 30, size=58, alpha=ease((lt - 0.8) / 0.3),
                  color=MUTED, max_lines=1)
     return frame.convert("RGB")
 
 
-def kid(frame, art, cx, lt, clip, kid_h):
-    """The toddler doing one smooth squat (Runway clip if there is one, else a 2-pose swap)."""
-    shadow(frame, cx, FEET, 360)
-    if clip:
-        pos = ease(lt / 1.2) if lt < 1.6 else 1 - ease((lt - 1.6) / 0.8)
-        img = clip[round(pos * (len(clip) - 1))]
-        place(frame, img, cx, FEET)
+def kid(frame, clips, cx, pos, scale, art=None):
+    """The toddler at depth pos (0 standing, 1 bottom). Runway's moderation refuses to animate the
+    toddler, so without a clip he holds one still pose (never a 2-pose swap): bottom if pos > 0."""
+    if clips[0]:
+        place(frame, clip_at(clips[0], pos), cx, FEET + 50 * scale, sx=scale, sy=scale)
         return
-    depth = ease(lt / 0.5) if lt < 1.6 else 1 - ease((lt - 1.6) / 0.5)
-    img = fit(art["kid_bottom"], h=kid_h * 0.78) if depth > 0.5 else fit(art["kid_top"], h=kid_h)
-    place(frame, img, cx, FEET, sy=1 - 0.06 * math.sin(math.pi * depth))
+    img = fit(KID_ART["bottom"], h=KID_H * 0.78 * scale) if pos > 0 else fit(KID_ART["top"], h=KID_H * scale)
+    shadow(frame, cx, FEET, int(360 * scale))
+    place(frame, img, cx, FEET)
+
+
+KID_ART = {}
+
+
+def dad_rep(frame, clips, cx, pos, scale):
+    img = clip_at(clips[1], pos)
+    place(frame, img, cx, FEET + 50 * scale, sx=scale, sy=scale)
 
 
 def split(frame):
@@ -532,16 +530,35 @@ def load_art(which):
             "dad_bottom": load("pose-goblet-squat"), "map": load("muscle-front-squat-v4")}
 
 
-def kid_clip(art):
-    """Frames of the Runway toddler rep clip, cut out of their background, if the clip exists."""
+def feathered(frame, box, edge=70):
+    """Crop a region of a full clip frame with soft edges, so it sits on the Reel background."""
+    img = frame.crop(box).convert("RGBA")
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).rectangle((edge, edge, img.width - edge, img.height - 10), fill=255)
+    img.putalpha(mask.filter(ImageFilter.GaussianBlur(edge // 2)))
+    return img
+
+
+KID_BOX = (W // 2 - 300, FEET - 780, W // 2 + 300, FEET + 50)
+DAD_BOX = (W // 2 - 430, 1660 - 940, W // 2 + 430, 1660 + 50)
+
+
+def rep_clips(scene):
+    """Smooth Runway rep clips (standing -> bottom), cut out: (kid frames, dad frames)."""
     path = WORKOUT / "toddler-squat-rep.mp4"
-    if not path.exists():
-        return None
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"scale={W}:{H}", "-f", "rawvideo",
-                          "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
-    size = W * H * 3
-    frames = [Image.frombytes("RGB", (W, H), raw[i * size:(i + 1) * size]) for i in range(0, len(raw) // size, 4)]
-    return [f.crop((W // 2 - 380, FEET - 760, W // 2 + 380, FEET + 20)).convert("RGBA") for f in frames]
+    kid = [feathered(f, KID_BOX) for f in scene._clip(path)] if path.exists() else None
+    dad = [feathered(f, DAD_BOX) for f in scene.clip]
+    return kid, dad
+
+
+def clip_at(frames, pos):
+    return frames[round(clamp(pos) * (len(frames) - 1))]
+
+
+def rep_pos(t, period=2.0):
+    """Down 40%, hold 10%, up 40%, hold 10%."""
+    phase = (t % period) / period
+    return ease(phase / 0.4) if phase < 0.5 else 1 - ease((phase - 0.5) / 0.4)
 
 
 KID_H = 700          # standing toddler height inside the rep clip
@@ -592,8 +609,9 @@ def main():
         draw = lambda t: fined_frame(scene, phone, art, t)  # noqa: E731
         sound = fined_sound()
     else:
-        clip = kid_clip(art)
-        draw = lambda t: toddler_frame(scene, art, t, clip)  # noqa: E731
+        clips = rep_clips(scene)
+        KID_ART.update(top=art["kid_top"], bottom=art["kid_bottom"])
+        draw = lambda t: toddler_frame(scene, art, t, clips)  # noqa: E731
         sound = toddler_sound()
     if args.preview:
         stops = {"fined": (0.2, 0.6, 1.2, 2.5, 5.5, 8.9, 11.5, 14.0, 15.6, 16.8, 18.0, 20.5, 23.5, 24.9),
