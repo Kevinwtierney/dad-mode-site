@@ -1,0 +1,9 @@
+{
+  "out": "social/art/workout",
+  "max_cents": 60,
+  "images": [
+    {"name": "toddler-squat-rep", "kind": "video", "seconds": 4,
+     "first": "social/art/workout/toddler-squat-first.jpg", "last": "social/art/workout/toddler-squat-last.jpg",
+     "prompt": "The cartoon toddler holding a small green toy dinosaur smoothly lowers into one deep, perfect squat to set the dinosaur on the floor: hips sit back and down between his heels, heels stay flat, chest stays up, knees track out over his toes. One continuous, controlled, natural movement from standing to the bottom of the squat. His feet stay planted in the same spot. Static camera, no zoom, no cuts. Keep the exact cartoon art style, face, clothes, colors and the dark green glowing background of the start image. No text, no words, no logos."}
+  ]
+}

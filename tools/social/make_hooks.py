@@ -544,18 +544,49 @@ def kid_clip(art):
     return [f.crop((W // 2 - 380, FEET - 760, W // 2 + 380, FEET + 20)).convert("RGBA") for f in frames]
 
 
+KID_H = 700          # standing toddler height inside the rep clip
+
+
+def write_kid_keyframes(scene, art):
+    """First/last frames for the toddler rep clip: same background as the Reel, feet lined up."""
+    import numpy as np
+    top = fit(art["kid_top"], h=KID_H)
+    bottom = fit(art["kid_bottom"], h=KID_H * 0.78)
+
+    def floor_row(img, x):
+        row = np.zeros(W + 400)
+        a = np.asarray(img.getchannel("A").crop((0, img.height - 40, img.width, img.height))).max(0) > 128
+        row[200 + x:200 + x + img.width] = a
+        return row
+    x_top = (W - top.width) // 2
+    ref = floor_row(top, x_top)
+    x0 = (W - bottom.width) // 2
+    x_bottom = max(range(x0 - 150, x0 + 151), key=lambda x: (ref * floor_row(bottom, x)).sum())
+    for name, img, x in (("first", top, x_top), ("last", bottom, x_bottom)):
+        f = scene.bg.copy()
+        shadow(f, W // 2, FEET, 360)
+        f.alpha_composite(img, (x, FEET - img.height))
+        f.convert("RGB").save(WORKOUT / f"toddler-squat-{name}.jpg", quality=92)
+    print("Wrote toddler keyframes")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("reel", choices=sorted(REELS))
     parser.add_argument("--out")
     parser.add_argument("--publish-at")
     parser.add_argument("--preview", action="store_true", help="only write still frames")
+    parser.add_argument("--keyframes", action="store_true",
+                        help="toddler only: write toddler-squat-first/last.jpg for a Runway rep clip")
     args = parser.parse_args()
     spec = REELS[args.reel]
     out = Path(args.out or ROOT / "social" / "queue" / f"{dt.date.today()}-{args.reel}-hook")
     out.mkdir(parents=True, exist_ok=True)
     scene = Scene(json.loads((ROOT / "social" / "exercises" / "goblet-squat.json").read_text()))
     art = load_art(args.reel)
+    if args.keyframes:
+        write_kid_keyframes(scene, art)
+        return
     if args.reel == "fined":
         phone = Phone()
         draw = lambda t: fined_frame(scene, phone, art, t)  # noqa: E731
