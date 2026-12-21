@@ -1,0 +1,32 @@
+{
+  "id": "christmas-eve",
+  "caption": "Santa works one night a year. Dads work all 365. Merry Christmas to every dad building a bike at midnight.\n\nFree iPhone beta on TestFlight. Link in bio.\n\n#christmaseve #dadlife #fitdad #dadfitness #merrychristmas",
+  "shots": [
+    {
+      "art": "dad-sweater",
+      "seconds": 6,
+      "says": "Christmas Eve. Kids are finally asleep. Now the real work starts.",
+      "prompt": "The cartoon dad in a red and green Christmas sweater leans toward the camera and talks softly, almost whispering, with a sly smile, warm twinkling holiday lights glowing softly behind him.",
+      "text": "Christmas Eve. *11:47 PM.*"
+    },
+    {
+      "art": "dad-sweater",
+      "seconds": 5,
+      "prompt": "The cartoon dad in the Christmas sweater holds up a small hex key in triumph, then wipes his forehead and grins, as if he just finished assembling a toy, warm twinkling lights behind him.",
+      "text": "Toy assembly: *+XP*",
+      "sub": "200 screws. Zero instructions."
+    },
+    {
+      "art": "dad-sweater",
+      "seconds": 6,
+      "says": "Santa works one night a year. Dads work all three sixty-five. Merry Christmas.",
+      "prompt": "The cartoon dad in the Christmas sweater smiles warmly at the camera and raises a mug of cocoa in a toast, warm twinkling lights behind him.",
+      "text": "Santa: 1 night. *Dads: 365.*",
+      "sub": "Merry Christmas from Dad Mode."
+    }
+  ],
+  "end": {
+    "title": "Dad *Mode*",
+    "line": "Free beta on TestFlight. Link in bio."
+  }
+}

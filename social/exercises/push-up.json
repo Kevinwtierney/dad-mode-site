@@ -1,0 +1,15 @@
+{
+  "id": "push-up",
+  "hook": "You're doing push-ups *wrong*",
+  "name": "The *push-up*",
+  "top": "pose-push-up-top",
+  "bottom": "pose-push-up-bottom",
+  "bottom_scale": 1.0,
+  "cues": ["Hands *under your shoulders*", "Body *one straight line*", "Elbows *45°, not flared*"],
+  "muscles": {"front": "muscle-front-pushup-v4", "back": "muscle-back-pushup-v4",
+              "labels": ["Chest", "Shoulders", "Triceps"]},
+  "dose": "3 sets of *as many as you can*",
+  "dose_sub": "Log it in Dad Mode. Beat it next week.",
+  "end": {"title": "Dad *Mode*", "line": "Free beta on TestFlight. Link in bio."},
+  "caption": "Most dads do push-ups with flared elbows and a sagging back. Fix those two things and they get easier and stop bugging your shoulders.\n\nHands under your shoulders, body in one straight line from head to heels, elbows about 45 degrees from your sides. Chest to just above the floor, then press back up. 3 sets of as many as you can with good form.\n\nWorks: chest, shoulders and triceps, with your core holding the plank.\n\nFree iPhone beta on TestFlight. Link in bio.\n\n#pushups #dadworkout #fitdad #dadfitness #homeworkout"
+}

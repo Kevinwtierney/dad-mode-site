@@ -116,10 +116,10 @@ def art_image(name):
         path = ART / "icon-power.png"
     elif name.startswith("badge:"):
         path = ART / "badges" / f"{name.split(':', 1)[1]}.png"
-    elif re.fullmatch(r"dad-[1-5]", name):
+    elif re.fullmatch(r"dad-[a-z0-9-]+", name):
         path = ART / f"{name}.png"
     else:
-        die(f"Unknown art '{name}'. Use dad-1 to dad-5, badge:<id> or icon.")
+        die(f"Unknown art '{name}'. Use dad-1 to dad-5, dad-sweater, badge:<id> or icon.")
     if not path.exists():
         die(f"Missing art file {path}.")
     return Image.open(path).convert("RGBA")
@@ -132,7 +132,9 @@ def start_frame(name):
     if name.startswith("dad-"):
         size = 1080
         art = art.resize((size, size), Image.LANCZOS)
-        frame.alpha_composite(art, ((W - size) // 2, H - size - 120))
+        # Avatar-style art (dad-sweater) is cropped at the bottom and sides, so it sits on the frame's edge.
+        bottom = 0 if art.getchannel("A").getbbox()[3] >= size - 2 else 120
+        frame.alpha_composite(art, ((W - size) // 2, H - size - bottom))
     elif name == "icon":
         size = 620
         art = art.resize((size, size), Image.LANCZOS)

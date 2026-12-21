@@ -1,0 +1,15 @@
+{
+  "id": "goblet-squat",
+  "hook": "The one squat *every dad* should do",
+  "name": "Goblet *squat*",
+  "top": "pose-goblet-squat-top",
+  "bottom": "pose-goblet-squat",
+  "bottom_scale": 0.74,
+  "cues": ["Hold the bell *at your chest*", "Sit down *between your heels*", "Chest up. *Knees out.*"],
+  "muscles": {"front": "muscle-front-squat-v4", "back": "muscle-back-squat-v4",
+              "labels": ["Quads", "Hamstrings", "Core"]},
+  "dose": "3 sets of *10*",
+  "dose_sub": "Log it in Dad Mode. Earn the XP.",
+  "end": {"title": "Dad *Mode*", "line": "Free beta on TestFlight. Link in bio."},
+  "caption": "The goblet squat: the one squat every dad should learn first.\n\nHold a kettlebell (or a dumbbell, or a car seat) at your chest, sit down between your heels, keep your chest up and push your knees out. 3 sets of 10.\n\nWorks: quads, hamstrings and core. Easy on the back, and it carries over to every \"pick up the kid off the floor\" moment.\n\nFree iPhone beta on TestFlight. Link in bio.\n\n#gobletsquat #dadworkout #fitdad #dadfitness #homeworkout"
+}

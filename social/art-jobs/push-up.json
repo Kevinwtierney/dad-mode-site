@@ -1,0 +1,28 @@
+{
+  "out": "social/art/workout",
+  "max_cents": 20,
+  "images": [
+    {
+      "name": "pose-push-up-top",
+      "refs": [
+        "@pose-push-up",
+        "@full-body"
+      ],
+      "prompt": "The same cartoon dad from the reference images, same face, hair, gray t-shirt, dark shorts, socks, shoes and build, at the TOP of a push-up: side view, arms fully straight under his shoulders, body in one straight plank line from head to heels, toes on the floor, looking slightly ahead. Same side view, same camera angle, same size and same position in the frame as the push-up reference, so his hands and feet are in the same spots. Determined expression. Same painted cartoon style. Whole body fully visible. Fully transparent background."
+    },
+    {
+      "name": "muscle-front-pushup-v4",
+      "refs": [
+        "@muscle-front-v4"
+      ],
+      "prompt": "The exact same muscle map dad figure from the reference image, identical pose, build, colors, outlines and style, but the chest and the front of the shoulders are highlighted in a glowing bright lime green (#B8F23A), and the belly/core area in a softer lighter lime green. Every other region stays slate blue-gray. Whole body visible, centered. Fully transparent background."
+    },
+    {
+      "name": "muscle-back-pushup-v4",
+      "refs": [
+        "@muscle-back-v4"
+      ],
+      "prompt": "The exact same muscle map dad figure from the reference image, identical pose, build, colors, outlines and style, but the triceps on the back of both upper arms are highlighted in a glowing bright lime green (#B8F23A), and the rear shoulders in a softer lighter lime green. Every other region stays slate blue-gray. Whole body visible, centered. Fully transparent background."
+    }
+  ]
+}

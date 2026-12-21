@@ -1,0 +1,14 @@
+{
+  "out": "social/art/workout",
+  "max_cents": 10,
+  "images": [
+    {
+      "name": "pose-push-up-bottom",
+      "refs": [
+        "@pose-push-up-top",
+        "@full-body"
+      ],
+      "prompt": "The same cartoon dad from the reference images, same face, hair, gray t-shirt, dark shorts, socks, shoes and build, at the BOTTOM of a push-up: side view, elbows bent about 90 degrees and tucked at roughly 45 degrees from his body, chest lowered to just above the floor, body still in one straight plank line from head to heels, toes on the floor. Same side view, same camera angle, same size and same position in the frame as the reference push-up, so his hands and feet stay in the same spots. Straining, determined expression. Same painted cartoon style. Whole body fully visible. Fully transparent background."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "out": "social/art/workout",
+  "max_cents": 40,
+  "images": [
+    {
+      "name": "muscle-front-v4",
+      "refs": [
+        "@muscle-front-v3a"
+      ],
+      "prompt": "Edit the reference image of this muscle map dad. Keep his face, hair, pose, slate blue-gray body color, thin light muscle outlines, compression shorts, socks and shoes exactly the same. Only change his build to the next fitness level up: a dad who works out a few times a week. Belly much flatter, only slightly soft, no belly button showing, no big round gut. A bit more tone in the chest, shoulders, arms and legs, but still a normal everyday dad: no six-pack, no bodybuilder bulk, no V-taper. Same cartoon style. Whole body visible, centered. Fully transparent background."
+    },
+    {
+      "name": "muscle-back-v4",
+      "refs": [
+        "@muscle-front-v4"
+      ],
+      "prompt": "The exact same muscle map dad figure from the reference image, same build, same slate blue-gray body color, same thin light muscle outlines, same compression shorts, socks, shoes and hair, but seen from the BACK, standing straight. Back muscle regions outlined: traps, rear shoulders, lats, triceps, lower back, glutes (outlined on the snug shorts), hamstrings and calves. Not a bodybuilder. Whole body visible, centered. Fully transparent background."
+    },
+    {
+      "name": "muscle-front-squat-v4",
+      "refs": [
+        "@muscle-front-v4"
+      ],
+      "prompt": "The exact same muscle map dad figure from the reference image, identical pose, build, colors, outlines and style, but the quads and inner thighs are highlighted in a glowing bright lime green (#B8F23A), and the belly/core area in a softer lighter lime green. Every other region stays slate blue-gray. Whole body visible, centered. Fully transparent background."
+    },
+    {
+      "name": "muscle-back-squat-v4",
+      "refs": [
+        "@muscle-back-v4"
+      ],
+      "prompt": "The exact same muscle map dad figure from the reference image, identical pose, build, colors, outlines and style, but the glutes and hamstrings are highlighted in a glowing bright lime green (#B8F23A), and the lower back in a softer lighter lime green. Every other region stays slate blue-gray. Whole body visible, centered. Fully transparent background."
+    }
+  ]
+}

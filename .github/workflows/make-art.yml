@@ -1,0 +1,47 @@
+# Makes still art with Runway when a job file in social/art-jobs/ is pushed, and commits the
+# images back to the same branch. Images that already exist are skipped (no double charge).
+name: Make art
+
+on:
+  push:
+    paths:
+      - "social/art-jobs/**"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job file, e.g. social/art-jobs/full-body-test.json"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-art-${{ github.ref }}
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: pip install --quiet pillow
+      - name: Make the art
+        env:
+          RUNWAYML_API_SECRET: ${{ secrets.RUNWAYML_API_SECRET }}
+          JOB: ${{ inputs.job }}
+        run: |
+          set -euo pipefail
+          if [ -n "${JOB:-}" ]; then jobs="$JOB"; else
+            jobs=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- social/art-jobs/ || true); fi
+          for j in $jobs; do echo "== $j"; python3 tools/social/make_art.py "$j"; done
+      - name: Commit the images
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/art
+          git diff --cached --quiet && exit 0
+          git commit -m "Art from Runway"
+          git push origin HEAD:${{ github.ref_name }}
