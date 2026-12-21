@@ -1,0 +1,18 @@
+{
+  "out": "social/art/workout",
+  "max_cents": 30,
+  "images": [
+    {"name": "dad-couch-glare", "refs": ["@full-body"],
+     "prompt": "The same cartoon dad from the reference image, same face, hair, stubble, gray t-shirt, charcoal shorts, socks and shoes and the same slight dad belly, sitting slumped on a simple dark gray couch, arms crossed, holding his phone in one hand and glaring at it with an annoyed, betrayed frown, one eyebrow raised. Facing three-quarters toward the viewer. Same painted cartoon style, outlines and soft shading. Whole couch and whole body visible, centered. Fully transparent background."},
+    {"name": "dad-smug", "refs": ["@full-body"],
+     "prompt": "The same cartoon dad from the reference image, same face, hair, stubble, clothes, shoes and build, standing tall with his arms folded across his chest, chin slightly up, a smug, satisfied half smile, looking straight at the viewer. Same painted cartoon style. Whole body visible including both feet, centered. Fully transparent background."},
+    {"name": "dad-point", "refs": ["@full-body"],
+     "prompt": "The same cartoon dad from the reference image, same face, hair, stubble, clothes, shoes and build, standing and pointing his right index finger straight at the viewer with a playful, challenging grin, left hand on his hip. Facing the viewer. Same painted cartoon style. Whole body visible including both feet, centered. Fully transparent background."},
+    {"name": "dad-bad-squat", "refs": ["@pose-goblet-squat"],
+     "prompt": "The same cartoon dad from the reference image, same face, hair, clothes, shoes and build, same three-quarter side view, but doing a BAD squat with no weight: only a shallow half squat, back rounded and hunched forward, hips not back, knees caving inward, heels lifting off the floor, arms dangling forward, strained awkward grimace. Clearly poor form, comedic. Same painted cartoon style. Whole body visible, centered. Fully transparent background."},
+    {"name": "toddler-stand", "refs": ["@full-body"],
+     "prompt": "A cute cartoon toddler boy about 3 years old, drawn in the exact same painted cartoon style, outline weight and soft shading as the reference image: short messy dark brown hair like the dad, round cheeks, a small gray t-shirt, charcoal shorts, white socks and tiny gray sneakers with lime green accents. Standing, holding a small green toy dinosaur in one hand, happy confident grin. Three-quarter side view. Whole body visible including feet, centered. Fully transparent background."},
+    {"name": "toddler-squat", "refs": ["@toddler-stand"],
+     "prompt": "The exact same cartoon toddler from the reference image, same face, hair, clothes, sneakers and art style, same three-quarter side view, at the bottom of a perfect deep squat to pick up his small green toy dinosaur from the floor: hips sitting low between his heels, heels flat on the floor, chest up, back straight, knees out over his toes, both hands reaching the dinosaur on the floor, cheerful focused face. Perfect textbook squat form. Whole body visible, centered. Fully transparent background."}
+  ]
+}
