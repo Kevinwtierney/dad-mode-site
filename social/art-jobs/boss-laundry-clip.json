@@ -1,0 +1,13 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 60,
+ "images": [
+  {
+   "kind": "video",
+   "name": "boss-laundry-clip",
+   "first": "social/art/workout/boss-laundry-first.jpg",
+   "seconds": 4,
+   "prompt": "The cartoon dad swings the glowing lime kettlebell in a powerful arc and smashes it into the giant laundry monster. The monster rears back and bursts into an explosion of flying socks, shirts and lime sparks toward the camera. Slight camera push-in and shake on impact. Smooth, high quality animated film motion. The dad keeps the same face, body and clothes. The dark area at the top stays empty. No text."
+  }
+ ]
+}
