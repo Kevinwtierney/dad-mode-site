@@ -1,0 +1,75 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 45,
+ "images": [
+  {
+   "name": "cookie-mission",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), but wearing a red and green holiday sweater and pajama pants, frozen mid-tiptoe beside a glowing Christmas tree at night like a spy caught in the act, a big cookie halfway to his mouth and a plate of cookies in the other hand, crumbs on his sweater, wide guilty eyes. Behind him at the foot of the stairs stands the small toddler from the second reference, fully dressed in dinosaur pajamas, holding a teddy bear and looking at him with raised eyebrows. Warm twinkling lights, deep blue night shadows, a glass of milk in the foreground. Everything important stays inside the middle two thirds of the width. Leave the top third of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no flags, no striped sportswear, no watermark."
+  },
+  {
+   "name": "boss-snooze",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), in a heroic low-angle battle stance in his dark bedroom before sunrise, wrapped in a blanket like a cape, raising a glowing lime green kettlebell, facing a towering monster made from a giant angry twin-bell alarm clock with a blank glowing red clock face, clanging bells, pillow arms and tangled charging-cable tentacles. The dad is on the left and the monster on the right, both fully in frame and close together. Red light from the monster against lime light from the kettlebell, feathers flying toward the camera. Epic, funny video game boss fight mood. Everything important stays inside the middle two thirds of the width. Leave the top third of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no flags, no striped sportswear, no watermark."
+  },
+  {
+   "name": "kid-press",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), lying on his back on a living room rug, arms straight up, happily pressing the small toddler from the second reference, fully dressed in dinosaur pajamas, above his chest like an airplane, firm safe grip around the ribs. The toddler has arms stretched out like wings and a huge laughing smile. Cardboard airplane, soft cushions and toy blocks around them, golden afternoon sunbeams with floating dust, low camera close to the rug. Joyful, warm. Everything important stays inside the middle two thirds of the width. Leave the top third of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no flags, no striped sportswear, no watermark."
+  },
+  {
+   "name": "stroller-hill",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), pushing a stroller up a very steep park path like a football sled, body leaning forward in a strong straight line, arms braced, legs driving, sweat flying, gritted grin. In the stroller the small toddler from the second reference, fully dressed in dinosaur pajamas and a winter hat, buckled in, points forward like a captain. Golden autumn leaves and a little snow, dramatic sunrise behind the hill, low front three-quarter angle. Everything important stays inside the middle two thirds of the width. Leave the top third of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no flags, no striped sportswear, no watermark."
+  },
+  {
+   "name": "dad-stats",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), standing in the center of a gloriously messy living room at night like a video game hero on the final victory screen, hands on hips, a paper party crown tilted on his head, a burp cloth over one shoulder, a cold coffee mug in one hand, lime green light rays bursting out behind him, a glowing round platform under his feet, toys and laundry piled like treasure around him, gold confetti in the air. Low heroic angle. Everything important stays inside the middle two thirds of the width. Leave the top third of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no flags, no striped sportswear, no watermark."
+  },
+  {
+   "name": "nye-nine",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), sitting in the middle of a couch on New Year's Eve in a dim living room, wearing a shiny party hat and holding a paper party horn, eyelids drooping, about to fall asleep. The small toddler from the second reference, fully dressed in dinosaur pajamas and a tiny party hat, stands on the couch beside him, wide awake, throwing confetti with both hands. Fairy lights, fallen balloons, a bowl of popcorn in the foreground, warm and cozy light with cool blue window light. Everything important stays inside the middle two thirds of the width. Leave the top third of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no flags, no striped sportswear, no watermark."
+  },
+  {
+   "name": "boss-snow",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), but also wearing a winter hat, scarf and gloves, in a heroic low-angle battle stance on a snowy driveway at dawn, gripping a snow shovel like a giant sword with a lime green glow along its edge, facing a towering grumpy snow monster made of plowed snow with icicle teeth and a buried mailbox stuck in its shoulder. The dad is on the left and the monster on the right, both fully in frame and close together. Snow blasting toward the camera, blue morning light against a warm orange sunrise. Epic, funny video game boss fight mood. Everything important stays inside the middle two thirds of the width. Leave the top third of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no flags, no striped sportswear, no watermark."
+  },
+  {
+   "name": "one-more-story",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), sitting on a kid's bed at night leaning on pillows, an open picture book resting on his lap, one arm around the small toddler from the second reference, fully dressed in dinosaur pajamas, who is asleep against his side with a stuffed dinosaur. His free arm quietly curls a small dumbbell, and he smiles down at the child. Warm bedside lamp, glowing star projections on the ceiling, blanket fort in the background, soft dreamy light. Tender, heartwarming. Everything important stays inside the middle two thirds of the width. Leave the top third of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no flags, no striped sportswear, no watermark."
+  }
+ ]
+}
