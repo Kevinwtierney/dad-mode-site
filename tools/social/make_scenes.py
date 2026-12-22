@@ -53,7 +53,7 @@ REELS = {
         "text": [(0, 3.2, "What you see: *4 lunches, 5 hours of sleep*"), (4.8, 7.6, "What *they* see."),
                  (8.2, 11, "Send this to a dad who *needs it*")]},
     "christmas-carry": {
-        "scene": "christmas-carry", "clip": "christmas-carry-clip", "clip_at": 2.0, "length": 9.5, "dust": "gold", "notes": "bells",
+        "scene": "christmas-carry", "clip": "christmas-carry-clip", "clip_at": 2.0, "title_y": 190, "length": 9.5, "dust": "gold", "notes": "bells",
         "camera": [(0, 768, 960, 1.08), (2.0, 768, 960, 1.0), (9.5, 768, 960, 1.0)],
         "text": [(0, 2.0, "Christmas Eve workout:"), (2.0, 4.8, "Loaded carry. *3 kids, 1 staircase.*"),
                  (4.9, 7.2, "Rest 30 seconds. Then *build the bike.*"), (7.3, 9.5, "Tag a dad on *stair duty*")]},
@@ -233,7 +233,7 @@ def pan_reel(spec):
         for a, b, words in spec["text"]:
             if a <= t < b or (b >= length and t >= a):
                 title(frame, words, spec.get("title_y", 270), alpha=text_alpha(t, a, b, length))
-        small_line(frame, BRAND, 540, ease((t - length + 1.9) / 0.3))
+        small_line(frame, BRAND, spec.get("title_y", 270) + 255, ease((t - length + 1.9) / 0.3))
         return frame.convert("RGB")
     return draw, length
 
