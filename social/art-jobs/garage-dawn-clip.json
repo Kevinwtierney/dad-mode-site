@@ -1,0 +1,13 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 45,
+ "images": [
+  {
+   "kind": "video",
+   "name": "garage-dawn-clip",
+   "first": "social/art/workout/garage-dawn-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene. A dad does one slow, smooth goblet squat with a kettlebell in his garage at sunrise, standing up and lowering back down with good form. In the foreground his young son, a small cartoon child in dinosaur pajamas, stands in the doorway holding a stuffed dinosaur, watches him, and gives a little wave. Dust drifts in the sunbeams. Gentle camera push-in. Both characters keep the same look and clothes. No text."
+  }
+ ]
+}
