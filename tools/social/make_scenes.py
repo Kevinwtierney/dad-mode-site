@@ -42,7 +42,7 @@ REELS = {
         "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.4, "impact": 2.45, "stamp": "LEVEL 10",
         "text": [(0, 2.8, "One workout away from *Level 10*"), (6.1, 9.9, "What would *you* level up first?")]},
     "garage-dawn": {
-        "scene": "garage-dawn", "clip": "garage-dawn-clip", "clip_at": 5.0, "length": 12.0, "dust": "gold", "notes": "warm",
+        "scene": "garage-dawn", "clip": "garage-dawn-clip", "clip_at": 5.0, "title_y": 215, "length": 12.0, "dust": "gold", "notes": "warm",
         "camera": [(0, 900, 1060, 1.5), (2.8, 880, 1040, 1.42), (5.0, 540, 960, 1.0), (12, 540, 960, 1.0)],
         "text": [(0, 3.0, "5:42 AM. *Nobody's watching.*"), (3.2, 5.2, "Look again."),
                  (5.5, 8.4, "He won't remember your PR."), (8.5, 12, "He'll remember *you showed up.*")]},
@@ -232,7 +232,7 @@ def pan_reel(spec):
         frame.alpha_composite(shade)
         for a, b, words in spec["text"]:
             if a <= t < b or (b >= length and t >= a):
-                title(frame, words, 270, alpha=text_alpha(t, a, b, length))
+                title(frame, words, spec.get("title_y", 270), alpha=text_alpha(t, a, b, length))
         small_line(frame, BRAND, 540, ease((t - length + 1.9) / 0.3))
         return frame.convert("RGB")
     return draw, length
