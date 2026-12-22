@@ -1,0 +1,49 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 30,
+ "images": [
+  {
+   "name": "boss-laundry",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), in a heroic low-angle fighting stance gripping a glowing lime green kettlebell, facing an enormous towering monster made entirely of dirty laundry, socks, towels and kids' clothes with glowing eyes, in a suburban laundry room at night. Socks and lime sparks fly through the air toward the camera. Epic video game boss fight mood, deep shadows with lime green and warm orange light. Leave the top fifth of the image as darker, simpler background for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no watermark."
+  },
+  {
+   "name": "garage-dawn",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), at the bottom of a goblet squat with a black kettlebell in a cluttered, lived-in home garage at dawn, breath visible in the cold air, golden sun beams with dust cutting through the half-open garage door. In the foreground, slightly out of focus and seen from behind, the small toddler from the second reference in dinosaur pajamas holds a stuffed dinosaur and watches from the house doorway. Bikes, paint cans, a workbench and a child's scooter fill the background. Emotional and quiet. Leave the top fifth simple for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no watermark."
+  },
+  {
+   "name": "christmas-carry",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), but wearing a red and green holiday sweater, climbing a wooden staircase at night on Christmas Eve while carrying three sleeping young children in pajamas: one over each shoulder and one held in front. His face shows comic, heroic effort, like a strongman's loaded carry. Seen from the bottom of the stairs looking up. A glowing Christmas tree, garland, and warm string lights below, cool blue moonlight from a window above, scattered toys on the steps. Leave the top fifth simple for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no watermark."
+  },
+  {
+   "name": "crayon-hero",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "Warm morning kitchen. Close in the foreground on a fridge door, a child's crayon drawing held by a magnet shows a dad as a giant superhero with huge muscles and a cape, lifting a car. Behind it in the midground, The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped) stands tired but smiling at the counter packing four lunch boxes, with golden window light behind him. His shadow on the kitchen wall is the shape of the caped superhero from the drawing. Leave the top fifth simple for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no watermark."
+  },
+  {
+   "name": "legs-sheet",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "A bold illustrated workout poster. In the center, large, breaking out of the panels: The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), standing heroically with a kettlebell in each hand, lime green glow behind him. Around him, four framed panels, two on the left and two on the right, each showing the same dad doing one leg exercise at home with correct form, his thigh muscles glowing lime green through his shorts: 1 goblet squat with a kettlebell, 2 reverse lunge, 3 step-up onto a sturdy box, 4 wall sit against a wall. Each panel has its own richly lit home setting: garage, living room with toys, back porch, kitchen. Dark green-black background, big heavy italic condensed title at the top reading exactly \"NAP TIME LEG DAY\", and short labels in the panels reading exactly \"1 GOBLET SQUAT\", \"2 REVERSE LUNGE\", \"3 STEP-UP\", \"4 WALL SIT\". No other text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no watermark."
+  }
+ ]
+}
