@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Reels and titled images from full painted scenes (the richer look, one new scene per post).
+
+  python3 tools/social/make_scenes.py boss-laundry [--stills]   # Reel -> social/queue/<id>/
+  python3 tools/social/make_scenes.py --image xmas-morning      # 1080x1350 titled image
+
+Scenes with only the dad play a Runway clip. Scenes with kids stay still: the camera pans and zooms
+over the painting instead, with drifting dust or snow. Music and effects are synthesized (no licences).
+Scene art comes from make_art.py (engine "gpt2", 1536x1920).
+"""
+import argparse
+import json
+import random
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_hooks import clamp, ease, faded, pop, stamp  # noqa: E402
+from make_reel import FPS, H, LIME, ROOT, TEXT, W, font, wrap_words  # noqa: E402
+
+ART = ROOT / "social" / "art" / "workout"
+RED = (255, 77, 77)
+BRAND = "Dad Mode · free beta · link in bio"
+RATE = 44100
+
+# clip Reels: hold the first frame, play the clip, hold the last frame.
+# pan Reels: camera keys (time, centre x, centre y, zoom) over the 1536x1920 painting.
+REELS = {
+    "boss-laundry": {
+        "clip": "boss-laundry-clip", "start": 0.55, "hold": 2.0, "tail": 3.0, "impact": 1.6, "boss": "LAUNDRY · LVL 99",
+        "text": [(0, 3.0, "Tonight's final boss: *the laundry*"), (5.5, 9, "Next boss: *folding it*")]},
+    "boss-leftovers": {
+        "clip": "boss-leftovers-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 1.6, "boss": "LEFTOVERS · LVL 99",
+        "text": [(0, 3.0, "Dec 27 boss fight: *the leftovers*"), (6.1, 9.9, "Which boss is *winning* at your house?")]},
+    "level-up": {
+        "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.2, "impact": 1.2, "stamp": "LEVEL 10",
+        "text": [(0, 2.8, "One workout away from *Level 10*"), (5.6, 9.9, "What would *you* level up first?")]},
+    "garage-dawn": {
+        "scene": "garage-dawn", "length": 12.0, "dust": "gold", "notes": "warm",
+        "camera": [(0, 900, 1060, 1.5), (3.0, 880, 1040, 1.42), (5.6, 540, 960, 1.0), (12, 540, 1000, 1.05)],
+        "text": [(0, 3.0, "5:42 AM. *Nobody's watching.*"), (3.6, 5.8, "Look again."),
+                 (6.2, 8.8, "He won't remember your PR."), (8.9, 12, "He'll remember *you showed up.*")]},
+    "crayon-hero": {
+        "scene": "crayon-hero", "length": 11.0, "dust": "gold", "notes": "warm",
+        "camera": [(0, 1060, 1000, 1.25), (3.2, 1040, 1000, 1.3), (5.2, 440, 1000, 1.25), (7.6, 440, 1000, 1.3),
+                   (9.2, 640, 960, 1.0), (11, 640, 960, 1.02)],
+        "text": [(0, 3.2, "What you see: *4 lunches, 5 hours of sleep*"), (4.8, 7.6, "What *they* see."),
+                 (8.2, 11, "Send this to a dad who *needs it*")]},
+    "christmas-carry": {
+        "scene": "christmas-carry", "length": 10.0, "dust": "gold", "notes": "bells",
+        "camera": [(0, 768, 960, 1.0), (4.6, 758, 960, 1.1), (5.0, 758, 960, 1.1), (10, 768, 960, 1.0)],
+        "text": [(0, 2.0, "Christmas Eve workout:"), (2.0, 4.8, "Loaded carry. *3 kids, 1 staircase.*"),
+                 (4.9, 7.4, "Rest 30 seconds. Then *build the bike.*"), (7.5, 10, "Tag a dad on *stair duty*")]},
+}
+
+IMAGES = {
+    "nap-time-leg-day": ("legs-sheet", None), "backyard-boot-camp": ("bootcamp-sheet", None),
+    "bootcamp-sergeant": ("bootcamp-sergeant", "My drill sergeant is *3 years old*"),
+    "xmas-morning": ("xmas-morning", "Merry Christmas. *Some assembly required.*"),
+    "quest-mountain": ("quest-mountain", "No resolutions. *Quests.*"),
+    "mirror-legend": ("mirror-legend", "Level 1 dad. *Level 40 mindset.*"),
+}
+
+
+def title(frame, text, y, max_size=124, alpha=1.0, width=960):
+    """Up to 2 balanced lines with a soft dark halo, readable over any painting."""
+    if alpha <= 0:
+        return
+    size = max_size
+    while True:
+        f = font("head", size)
+        lines = wrap_words(text.upper(), f, width)
+        if len(lines) <= 2 or size <= 60:
+            break
+        size -= 4
+    if len(lines) == 2:                                   # narrow the column so the lines balance
+        w = width
+        while len(wrap_words(text.upper(), f, w - 20)) == 2:
+            w -= 20
+        lines = wrap_words(text.upper(), f, w)
+    box = Image.new("RGBA", (W, int(size * 1.0) * len(lines) + 120), (0, 0, 0, 0))
+    halo = box.copy()
+    d, e = ImageDraw.Draw(box), ImageDraw.Draw(halo)
+    ty = 40
+    for line in lines:
+        space = f.getlength(" ")
+        x = (W - sum(f.getlength(w) for w, _ in line) - space * (len(line) - 1)) / 2
+        for word, lime in line:
+            e.text((x, ty), word, font=f, fill=(0, 0, 0, 255), stroke_width=9, stroke_fill=(0, 0, 0, 255))
+            d.text((x, ty), word, font=f, fill=(*(LIME if lime else TEXT), 255))
+            x += f.getlength(word) + space
+        ty += int(size * 0.96)
+    halo = halo.filter(ImageFilter.GaussianBlur(11))
+    halo.alpha_composite(box)
+    frame.alpha_composite(faded(halo, alpha), (0, y - 40))
+
+
+def top_shade(strength=150, height=760):
+    col = Image.new("L", (1, H), 0)
+    for y in range(height):
+        col.putpixel((0, y), int(strength * (1 - y / height) ** 1.3))
+    shade = Image.new("RGBA", (W, H), (4, 6, 4, 255))
+    shade.putalpha(col.resize((W, H)))
+    return shade
+
+
+def small_line(frame, text, y, alpha):
+    if alpha > 0:
+        layer = Image.new("RGBA", (W, 90), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).text((W // 2, 45), text.upper(), font=font("semi", 48), fill=(*TEXT, 255), anchor="mm",
+                                   stroke_width=4, stroke_fill=(0, 0, 0, 200))
+        frame.alpha_composite(faded(layer, alpha), (0, y))
+
+
+class Dust:
+    def __init__(self, kind):
+        rnd = random.Random(7)
+        self.kind = kind
+        self.dots = [(rnd.random(), rnd.random(), rnd.uniform(0.3, 1), rnd.random()) for _ in range(60)]
+        color = (255, 214, 140) if kind == "gold" else (235, 242, 255)
+        self.sprites = []
+        for r in (4, 7, 11):
+            s = Image.new("RGBA", (r * 4, r * 4), (*color, 0))
+            m = Image.new("L", s.size, 0)
+            ImageDraw.Draw(m).ellipse((r, r, 3 * r, 3 * r), fill=170 if kind == "gold" else 210)
+            s.putalpha(m.filter(ImageFilter.GaussianBlur(r * 0.5)))
+            self.sprites.append(s)
+
+    def draw(self, frame, t):
+        for x, y, z, p in self.dots:
+            speed = -0.02 if self.kind == "gold" else 0.09
+            yy = ((y + speed * z * t) % 1) * H
+            xx = ((x + 0.015 * np.sin(t * 0.8 + p * 6.3)) % 1) * W
+            s = self.sprites[min(2, int(z * 3))]
+            frame.alpha_composite(s, (int(min(xx, W - s.width)), int(min(yy, H - s.height))))
+
+
+def camera(img, keys, t):
+    for (t0, *a), (t1, *b) in zip(keys, keys[1:]):
+        if t <= t1:
+            k = clamp((t - t0) / (t1 - t0))
+            k = k * k * (3 - 2 * k)
+            break
+    cx, cy, z = (p + (q - p) * k for p, q in zip(a, b))
+    h = img.height / z
+    w = h * W / H
+    x = min(max(cx - w / 2, 0), img.width - w)
+    y = min(max(cy - h / 2, 0), img.height - h)
+    return img.resize((W, H), Image.BICUBIC, box=(x, y, x + w, y + h))
+
+
+def text_alpha(t, a, b, length):
+    return (1.0 if a == 0 else ease((t - a) / 0.25)) * (1.0 if b >= length else clamp((b - t) / 0.2))
+
+
+def boss_bar(frame, name, frac, alpha):
+    if alpha <= 0:
+        return
+    layer = Image.new("RGBA", (W, 120), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.text((160, 28), name, font=font("semi", 46), fill=(*TEXT, 255), anchor="lm")
+    d.rounded_rectangle((156, 58, W - 156, 98), radius=12, fill=(20, 14, 14, 230), outline=(*TEXT, 220), width=4)
+    if frac > 0.02:
+        d.rounded_rectangle((164, 66, 164 + (W - 328) * frac, 90), radius=8, fill=(*RED, 255))
+    frame.alpha_composite(faded(layer, alpha), (0, 560))
+
+
+def clip_reel(spec):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(spec["start"]), "-i", str(ART / f"{spec['clip']}.mp4"),
+                          "-vf", f"fps={FPS},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    size = W * H * 3
+    n = len(raw) // size
+    get = lambda i: Image.frombuffer("RGB", (W, H), raw[i * size:(i + 1) * size])  # noqa: E731
+    hold, play = spec["hold"], n / FPS
+    length = hold + play + spec["tail"]
+    hit = hold + spec["impact"] - spec["start"]
+    shade = top_shade(110)
+
+    def draw(t):
+        i = int(round((t - hold) * FPS))
+        img = get(min(max(i, 0), n - 1))
+        if t < hold or t > hold + play:                    # slow push while the picture holds
+            k = 0.05 * (1 - t / hold) if t < hold else 0.05 * ease((t - hold - play) / spec["tail"])
+            m = W * k / 2
+            img = img.resize((W, H), Image.BICUBIC, box=(m, m * H / W, W - m, H - m * H / W))
+        frame = img.convert("RGBA")
+        frame.alpha_composite(shade)
+        for a, b, words in spec["text"]:
+            if a <= t < b or (b >= length and t >= a):
+                title(frame, words, 270, alpha=text_alpha(t, a, b, length))
+        if spec.get("boss"):
+            boss_bar(frame, spec["boss"], 1 - ease((t - hit) / 0.5), min(1.0, clamp((hit + 1.3 - t) / 0.3)))
+            if hit + 1.2 < t < hold + play + 0.05:
+                stamp(frame, "BOSS DEFEATED", W // 2, 420, t - hit - 1.2, color=LIME, size=130, angle=-5)
+        elif hit + 0.8 < t < hold + play + 0.45:
+            stamp(frame, spec["stamp"], W // 2, 430, t - hit - 0.8, color=LIME, size=190, angle=-5)
+        small_line(frame, BRAND, 540, ease((t - hold - play - 1.0) / 0.3))
+        return frame.convert("RGB")
+    return draw, length, hit
+
+
+def pan_reel(spec):
+    img = Image.open(ART / f"{spec['scene']}.png").convert("RGB")
+    shade, dust, length = top_shade(), Dust(spec["dust"]), spec["length"]
+
+    def draw(t):
+        frame = camera(img, spec["camera"], t).convert("RGBA")
+        dust.draw(frame, t)
+        frame.alpha_composite(shade)
+        for a, b, words in spec["text"]:
+            if a <= t < b or (b >= length and t >= a):
+                title(frame, words, 270, alpha=text_alpha(t, a, b, length))
+        small_line(frame, BRAND, 540, ease((t - length + 1.9) / 0.3))
+        return frame.convert("RGB")
+    return draw, length
+
+
+# ---------- sound ----------
+
+def tone(buf, at, hz, vol, decay, harmonics=(1, .35, .12)):
+    i = int(at * RATE)
+    if i >= len(buf):
+        return
+    t = np.arange(min(len(buf) - i, int(RATE * 5 / decay))) / RATE
+    wave_ = sum(h * np.sin(2 * np.pi * hz * (k + 1) * t) for k, h in enumerate(harmonics))
+    buf[i:i + len(t)] += vol * wave_ * np.exp(-decay * t) * np.minimum(1, t / 0.006)
+
+
+def soft_music(length, kind):
+    """A slow arpeggio over a warm pad: piano-like for 'warm', high and glassy for 'bells'."""
+    buf = np.zeros(int(length * RATE))
+    chords = [(261.6, 329.6, 392.0, 493.9), (220.0, 261.6, 329.6, 392.0), (174.6, 220.0, 261.6, 329.6),
+              (196.0, 246.9, 293.7, 392.0)]
+    step, t, i = 0.36, 0.0, 0
+    up = 2 if kind == "bells" else 1
+    while t < length:
+        c = chords[(i // 8) % 4]
+        tone(buf, t, c[(0, 1, 2, 3, 2, 1, 3, 2)[i % 8]] * up, 0.10, 2.2)
+        if i % 8 == 0:
+            tone(buf, t, c[0] / 2, 0.16, 0.9)
+            for hz in c[:3]:
+                tone(buf, t, hz, 0.03, 0.7, (1, .1))
+        t, i = t + step, i + 1
+    fade = int(RATE * 0.8)
+    buf[-fade:] *= np.linspace(1, 0, fade)
+    return buf
+
+
+def game_music(length, hit, clip, start, hold):
+    buf = np.zeros(int(length * RATE))
+    rnd = np.random.default_rng(3)
+    beat, t, i = 0.25, 0.0, 0
+    bass = (55, 55, 65.4, 49)
+    while t < length - 0.3:
+        if t < hit - 0.3 or t > hit + 1.0:                 # drop out around the big hit
+            tone(buf, t, bass[(i // 8) % 4] * (2 if i % 4 == 2 else 1), 0.14, 7, (1, .6, .4, .3))
+            if i % 4 == 0:
+                tone(buf, t, 52, 0.4, 16, (1,))
+            k = int(t * RATE)
+            m = int(0.04 * RATE)
+            buf[k:k + m] += 0.03 * rnd.standard_normal(m) * np.exp(-np.arange(m) / 400)
+        t, i = t + beat, i + 1
+    for k, hz in enumerate((523, 659, 784, 1047)):         # victory jingle
+        tone(buf, hit + 1.2 + 0.11 * k, hz, 0.13, 5)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", str(clip), "-ac", "1", "-ar", str(RATE),
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    fx = np.frombuffer(raw, np.int16) / 32768              # the clip's own whoosh and impact
+    i = int(hold * RATE)
+    fx = fx[:len(buf) - i]
+    buf[i:i + len(fx)] += 0.8 * fx
+    return buf
+
+
+def write_wav(path, buf):
+    peak = max(0.01, np.abs(buf).max())
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes((buf / peak * 0.85 * 32767).astype(np.int16).tobytes())
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("id", choices=sorted({*REELS, *IMAGES}))
+    parser.add_argument("--image", action="store_true")
+    parser.add_argument("--stills", action="store_true", help="only write a contact sheet")
+    parser.add_argument("--out")
+    args = parser.parse_args()
+    out = Path(args.out or ROOT / "social" / "queue" / f"scene-{args.id}")
+    out.mkdir(parents=True, exist_ok=True)
+    if args.image:
+        name, words = IMAGES[args.id]
+        frame = Image.open(ART / f"{name}.png").convert("RGBA").resize((1080, 1350), Image.LANCZOS)
+        if words:
+            frame.alpha_composite(top_shade(130, 420).crop((0, 0, 1080, 1350)))
+            title(frame, words, 62)
+        frame.convert("RGB").save(out / "image.jpg", quality=93)
+        return
+    spec = REELS[args.id]
+    if "clip" in spec:
+        draw, length, hit = clip_reel(spec)
+    else:
+        draw, length = pan_reel(spec)
+    if args.stills:
+        sheet = Image.new("RGB", (270 * 8, 480))
+        for i in range(8):
+            sheet.paste(draw(0.05 + i * (length - 0.2) / 7).resize((270, 480)), (270 * i, 0))
+        sheet.save(out / "sheet.jpg", quality=88)
+        return
+    silent, wav = out / "silent.mp4", out / "sound.wav"
+    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                             "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
+    for i in range(int(length * FPS)):
+        f = draw(i / FPS)
+        if i == FPS:
+            f.save(out / "cover.jpg", quality=92)
+        proc.stdin.write(f.tobytes())
+    proc.stdin.close()
+    if proc.wait():
+        sys.exit("ffmpeg failed")
+    write_wav(wav, game_music(length, hit, ART / f"{spec['clip']}.mp4", spec["start"], spec["hold"])
+              if "clip" in spec else soft_music(length, spec["notes"]))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(wav), "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out / "reel.mp4")], check=True)
+    silent.unlink()
+    wav.unlink()
+    print(json.dumps({"id": args.id, "seconds": round(length, 2)}))
+
+
+if __name__ == "__main__":
+    main()

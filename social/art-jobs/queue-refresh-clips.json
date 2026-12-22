@@ -1,0 +1,20 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 90,
+ "images": [
+  {
+   "kind": "video",
+   "name": "boss-leftovers-clip",
+   "first": "social/art/workout/boss-leftovers-first.jpg",
+   "seconds": 4,
+   "prompt": "The cartoon dad blocks a volley of flying cookies with the frying pan, then swings the glowing lime kettlebell in a big arc and smashes the leftovers monster. The monster bursts apart into flying pie crust, cookies, peas and lime sparks toward the camera, leaving a messy pile of food. The dad lowers the kettlebell, proud. Slight camera shake on impact. Smooth, high quality animated film motion. The dad keeps the same face, body and clothes. The dark area at the top stays empty. No text."
+  },
+  {
+   "kind": "video",
+   "name": "level-up-clip",
+   "first": "social/art/workout/level-up-first.jpg",
+   "seconds": 4,
+   "prompt": "The pillar of lime green energy surges upward and pulses in a shock wave across the room. The cartoon dad rises a few inches off the floor, toys and cushions swirl around him weightlessly, he looks at his glowing hands in amazement, then lands with a thud as everything drops, and he flexes both arms with a huge proud grin. Smooth, high quality animated film motion. The dad keeps the same face, body and clothes. The top of the picture stays simple. No text."
+  }
+ ]
+}
