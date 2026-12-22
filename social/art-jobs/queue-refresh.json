@@ -1,0 +1,64 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 40,
+ "images": [
+  {
+   "name": "xmas-morning",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), but wearing a red and green holiday sweater and pajama pants, fast asleep sitting on the living room floor at sunrise on Christmas morning, leaning against a half-assembled child's bicycle, a wrench still in one hand, a content little smile, a coffee mug beside him, an avalanche of torn wrapping paper and loose bike parts all around, glowing Christmas tree behind him, soft snow outside the window, warm golden light. Leave the top fifth of the image simple and uncluttered for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "boss-leftovers",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), in a heroic low-angle battle stance in a dark kitchen, holding a big frying pan like a shield and a glowing lime green kettlebell in his other hand, facing a towering monster made of holiday leftovers: a giant ham body, pie jaws, candy cane claws, gravy dripping, cookies flying toward the camera. Open refrigerator light blasting from behind the monster. Epic, funny video game boss fight mood with lime green and warm orange light. The dad is on the left and the monster on the right, both fully in frame. Leave the top fifth of the image simple and uncluttered for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "bootcamp-sergeant",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "Foggy backyard at dawn staged like a movie boot camp. In front, The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped) is in a push-up position, elbows bent, muddy and straining, face toward the camera, seen from a very low ground-level angle. Standing over him is the small toddler from the second reference, fully dressed in dinosaur pajamas and rain boots, wearing an oversized drill sergeant hat and holding a whistle, pointing sternly with a very serious face. Swing set, toy trucks and a string of laundry in the misty background, golden sun rays through the fog. Leave the top fifth of the image simple and uncluttered for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "bootcamp-sheet",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "A bold illustrated workout poster on a dark olive army-style background with worn canvas texture and mud splatter. In the center, large, breaking out of the panels: The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), standing with hands on hips, muddy and proud, lime green glow behind him. Around him, four framed panels, two on the left and two on the right, each showing the same dad doing one bodyweight exercise with correct form in a misty backyard at dawn, the working muscles glowing lime green: 1 push-up, 2 bodyweight squat, 3 reverse lunge, 4 forearm plank. Big heavy italic condensed title at the top reading exactly \"BACKYARD BOOT CAMP\", and short labels in the panels reading exactly \"1 PUSH-UP\", \"2 SQUAT\", \"3 REVERSE LUNGE\", \"4 PLANK\". No other text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "level-up",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), standing in a messy living room at night at the exact moment of leveling up like a video game hero: fists clenched, looking up, amazed grin, a pillar of lime green energy bursting up around him, glowing rings on the floor, toys, blocks, a sippy cup and couch cushions floating weightless around the room. Low angle, cool blue room lit by intense lime light, sparks close to the camera. Full body visible, centered. Leave the top fifth of the image simple and uncluttered for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "quest-mountain",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), seen from behind and slightly below as an adventurer at the start of a quest, wearing a hiking backpack stuffed with diapers, a baby bottle and a rolled yoga mat, one foot on a rock. Ahead of him rises a colossal fantasy mountain built from toys, laundry baskets, dumbbells and building blocks, with a winding glowing lime green path and exactly three glowing checkpoint flags on the way to the top. Sunrise of a new year with small fireworks fading in a purple and gold sky. Epic scale. Leave the top fifth of the image simple and uncluttered for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "mirror-legend",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "tools/social/art/dad-5.png"
+   ],
+   "prompt": "Early morning steamy bathroom, camera just behind the shoulder. In the foreground, the cartoon dad from the first reference (same face, short dark brown hair, stubble, gray t-shirt, slight dad belly) stands at the sink with a toothbrush in his mouth, messy hair, tired. In the large mirror his reflection is the fit, broad-shouldered version of the same dad from the second reference, wearing the same gray t-shirt, standing tall with a confident smile and a lime green glow around him. Rubber duck, kids' bath toys and tiny toothbrushes by the sink. Warm bulbs and lime rim light, steam in the air. Leave the top fifth of the image simple and uncluttered for a title. No text. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  }
+ ]
+}
