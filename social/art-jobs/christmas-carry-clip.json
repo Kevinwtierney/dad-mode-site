@@ -1,0 +1,13 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 45,
+ "images": [
+  {
+   "kind": "video",
+   "name": "christmas-carry-clip",
+   "first": "social/art/workout/christmas-carry-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene on Christmas Eve. A dad in a holiday sweater carefully carries his three sleeping young children up the stairs toward the camera, one slow heavy step at a time, trying not to wake them. The children, small cartoon kids in pajamas, stay fast asleep, heads resting on him, breathing gently. A stair creaks: he freezes, eyes wide, glances at them, then grins with relief and takes one more step. Christmas lights twinkle. Smooth animated film motion. Everyone keeps the same look and clothes. The top stays simple. No text."
+  }
+ ]
+}

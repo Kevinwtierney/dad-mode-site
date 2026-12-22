@@ -4,8 +4,8 @@
   python3 tools/social/make_scenes.py boss-laundry [--stills]   # Reel -> social/queue/<id>/
   python3 tools/social/make_scenes.py --image xmas-morning      # 1080x1350 titled image
 
-Scenes with only the dad play a Runway clip. Scenes with kids stay still: the camera pans and zooms
-over the painting instead, with drifting dust or snow. Music and effects are synthesized (no licences).
+Boss-style scenes play a Runway clip with game overlays. Story scenes pan and zoom over the painting,
+with drifting dust or snow, and can hand over to a clip. Music and effects are synthesized (no licences).
 Scene art comes from make_art.py (engine "gpt2", 1536x1920).
 """
 import argparse
@@ -29,7 +29,8 @@ BRAND = "Dad Mode · free beta · link in bio"
 RATE = 44100
 
 # clip Reels: hold the first frame, play the clip, hold the last frame.
-# pan Reels: camera keys (time, centre x, centre y, zoom) over the 1536x1920 painting.
+# pan Reels: camera keys (time, centre x, centre y, zoom) over the 1536x1920 painting, and
+# optionally a clip that takes over at "clip_at".
 REELS = {
     "boss-laundry": {
         "clip": "boss-laundry-clip", "start": 0.55, "hold": 2.0, "tail": 3.0, "impact": 1.6, "boss": "LAUNDRY · LVL 99",
@@ -41,10 +42,10 @@ REELS = {
         "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.4, "impact": 2.45, "stamp": "LEVEL 10",
         "text": [(0, 2.8, "One workout away from *Level 10*"), (6.1, 9.9, "What would *you* level up first?")]},
     "garage-dawn": {
-        "scene": "garage-dawn", "length": 12.0, "dust": "gold", "notes": "warm",
-        "camera": [(0, 900, 1060, 1.5), (3.0, 880, 1040, 1.42), (5.6, 540, 960, 1.0), (12, 540, 1000, 1.05)],
-        "text": [(0, 3.0, "5:42 AM. *Nobody's watching.*"), (3.6, 5.8, "Look again."),
-                 (6.2, 8.8, "He won't remember your PR."), (8.9, 12, "He'll remember *you showed up.*")]},
+        "scene": "garage-dawn", "clip": "garage-dawn-clip", "clip_at": 5.0, "length": 12.0, "dust": "gold", "notes": "warm",
+        "camera": [(0, 900, 1060, 1.5), (2.8, 880, 1040, 1.42), (5.0, 540, 960, 1.0), (12, 540, 960, 1.0)],
+        "text": [(0, 3.0, "5:42 AM. *Nobody's watching.*"), (3.2, 5.2, "Look again."),
+                 (5.5, 8.4, "He won't remember your PR."), (8.5, 12, "He'll remember *you showed up.*")]},
     "crayon-hero": {
         "scene": "crayon-hero", "length": 11.0, "dust": "gold", "notes": "warm",
         "camera": [(0, 1060, 1000, 1.25), (3.2, 1040, 1000, 1.3), (5.2, 440, 1000, 1.25), (7.6, 440, 1000, 1.3),
@@ -52,10 +53,10 @@ REELS = {
         "text": [(0, 3.2, "What you see: *4 lunches, 5 hours of sleep*"), (4.8, 7.6, "What *they* see."),
                  (8.2, 11, "Send this to a dad who *needs it*")]},
     "christmas-carry": {
-        "scene": "christmas-carry", "length": 10.0, "dust": "gold", "notes": "bells",
-        "camera": [(0, 768, 960, 1.0), (4.6, 758, 960, 1.1), (5.0, 758, 960, 1.1), (10, 768, 960, 1.0)],
+        "scene": "christmas-carry", "clip": "christmas-carry-clip", "clip_at": 2.0, "length": 9.5, "dust": "gold", "notes": "bells",
+        "camera": [(0, 768, 960, 1.08), (2.0, 768, 960, 1.0), (9.5, 768, 960, 1.0)],
         "text": [(0, 2.0, "Christmas Eve workout:"), (2.0, 4.8, "Loaded carry. *3 kids, 1 staircase.*"),
-                 (4.9, 7.4, "Rest 30 seconds. Then *build the bike.*"), (7.5, 10, "Tag a dad on *stair duty*")]},
+                 (4.9, 7.2, "Rest 30 seconds. Then *build the bike.*"), (7.3, 9.5, "Tag a dad on *stair duty*")]},
 }
 
 IMAGES = {
@@ -170,13 +171,16 @@ def boss_bar(frame, name, frac, alpha):
     frame.alpha_composite(faded(layer, alpha), (0, 560))
 
 
-def clip_reel(spec):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(spec["start"]), "-i", str(ART / f"{spec['clip']}.mp4"),
+def load_clip(name, start=0):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", str(ART / f"{name}.mp4"),
                           "-vf", f"fps={FPS},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          capture_output=True, check=True).stdout
     size = W * H * 3
-    n = len(raw) // size
-    get = lambda i: Image.frombuffer("RGB", (W, H), raw[i * size:(i + 1) * size])  # noqa: E731
+    return len(raw) // size, lambda i: Image.frombuffer("RGB", (W, H), raw[i * size:(i + 1) * size])
+
+
+def clip_reel(spec):
+    n, get = load_clip(spec["clip"], spec["start"])
     hold, play = spec["hold"], n / FPS
     length = hold + play + spec["tail"]
     hit = hold + spec["impact"] - spec["start"]
@@ -208,9 +212,22 @@ def clip_reel(spec):
 def pan_reel(spec):
     img = Image.open(ART / f"{spec['scene']}.png").convert("RGB")
     shade, dust, length = top_shade(), Dust(spec["dust"]), spec["length"]
+    n, get = load_clip(spec["clip"]) if spec.get("clip") else (0, None)
+
+    def picture(t):
+        """The camera move over the painting, then the clip that starts on the same framing, then its last frame."""
+        at = spec.get("clip_at", length)
+        if not n or t < at:
+            return camera(img, spec["camera"], t)
+        i = int((t - at) * FPS)
+        frame = get(min(i, n - 1))
+        if i >= n:
+            m = W * 0.03 * ease((i - n) / FPS / (length - at - n / FPS)) / 2
+            frame = frame.resize((W, H), Image.BICUBIC, box=(m, m * H / W, W - m, H - m * H / W))
+        return Image.blend(camera(img, spec["camera"], t), frame, (i + 1) / 6) if i < 5 else frame
 
     def draw(t):
-        frame = camera(img, spec["camera"], t).convert("RGBA")
+        frame = picture(t).convert("RGBA")
         dust.draw(frame, t)
         frame.alpha_composite(shade)
         for a, b, words in spec["text"]:
@@ -304,7 +321,7 @@ def main():
         frame.convert("RGB").save(out / "image.jpg", quality=93)
         return
     spec = REELS[args.id]
-    if "clip" in spec:
+    if "hold" in spec:
         draw, length, hit = clip_reel(spec)
     else:
         draw, length = pan_reel(spec)
@@ -327,7 +344,7 @@ def main():
     if proc.wait():
         sys.exit("ffmpeg failed")
     write_wav(wav, game_music(length, hit, ART / f"{spec['clip']}.mp4", spec["start"], spec["hold"])
-              if "clip" in spec else soft_music(length, spec["notes"]))
+              if "hold" in spec else soft_music(length, spec["notes"]))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(wav), "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out / "reel.mp4")], check=True)
     silent.unlink()
