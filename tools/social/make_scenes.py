@@ -43,18 +43,18 @@ REELS = {
         "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.4, "impact": 2.45, "stamp": "LEVEL 10",
         "text": [(0, 2.8, "One workout away from *Level 10*"), (6.1, 9.9, "What would *you* level up first?")]},
     "boss-snooze": {
-        "clip": "boss-snooze-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 2.0, "crop": 1750, "boss": "SNOOZE · LVL 99",
+        "clip": "boss-snooze-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 1.97, "crop": 1738, "boss": "SNOOZE · LVL 99",
         "text": [(0, 3.0, "5:30 AM boss fight:|*the snooze button*"), (6.1, 9.9, "What time is|*your* alarm set for?")]},
     "boss-snow": {
-        "clip": "boss-snow-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 2.0, "crop": 1750, "boss": "DRIVEWAY · LVL 50",
+        "clip": "boss-snow-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 1.17, "crop": 1722, "sky": 650, "boss": "DRIVEWAY · LVL 50",
         "text": [(0, 3.0, "January boss fight:|*the driveway*"), (6.1, 9.9, "Yes, shoveling|*counts as a workout*")]},
     "cookie-mission": {
-        "scene": "cookie-mission", "clip": "cookie-mission-clip", "clip_at": 2.0, "title_y": 190, "length": 9.0, "dust": "gold", "notes": "bells",
+        "scene": "cookie-mission", "clip": "cookie-mission-clip", "clip_at": 2.0, "title_y": 150, "length": 9.0, "dust": "gold", "notes": "bells",
         "camera": [(0, 700, 960, 1.15), (2.0, 790, 960, 1.0), (9.0, 790, 960, 1.0)],
         "text": [(0, 2.2, "Dec 24, 11:58 PM.|*Operation Cookie.*"), (2.3, 5.6, "Stealth level:|*zero*"),
                  (5.7, 9.0, "How many did|*you* eat? Be honest.")]},
     "kid-press": {
-        "scene": "kid-press", "clip": "kid-press-clip", "clip_at": 1.6, "title_y": 190, "length": 9.0, "dust": "gold", "notes": "warm",
+        "scene": "kid-press", "clip": "kid-press-clip", "clip_at": 1.6, "title_y": 150, "length": 9.0, "dust": "gold", "notes": "warm",
         "camera": [(0, 790, 960, 1.1), (1.6, 790, 960, 1.0), (9.0, 790, 960, 1.0)],
         "text": [(0, 2.8, "My weights get|*heavier every year*"), (2.9, 5.8, "It's called|*progressive overload*"),
                  (5.9, 9.0, "Tag a dad with|*growing weights*")]},
@@ -258,17 +258,31 @@ def boss_bar(frame, name, frac, alpha):
     frame.alpha_composite(faded(layer, alpha), (0, 560))
 
 
-def load_clip(name, start=0, crop=H):
-    """Frames of a clip. "crop" keeps only the top rows (and the matching middle columns), scaled back up."""
+def smooth_sky(img, rows):
+    """Paint over a seam near the top with a soft stretch of the sky just below it."""
+    strip = img.crop((0, rows, W, rows + 60)).resize((W // 8, 8), Image.BOX).resize((9, 1), Image.BOX)
+    ramp = Image.new("L", (1, rows))
+    ramp.putdata([min(255, (rows - y) * 255 // 180) for y in range(rows)])
+    img = img.copy()
+    img.paste(strip.resize((W, rows), Image.BICUBIC), (0, 0), ramp.resize((W, rows)))
+    return img
+
+
+def load_clip(name, start=0, crop=H, sky=0):
+    """Frames of a clip. "crop" keeps only the top rows (and the matching middle columns), scaled back up.
+    "sky" smooths that many rows at the top."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", str(ART / f"{name}.mp4"),
                           "-vf", f"fps={FPS},scale={W}:{H},crop={crop * W // H // 2 * 2}:{crop}:(iw-ow)/2:0,scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          capture_output=True, check=True).stdout
     size = W * H * 3
-    return len(raw) // size, lambda i: Image.frombuffer("RGB", (W, H), raw[i * size:(i + 1) * size])
+    def get(i):
+        img = Image.frombuffer("RGB", (W, H), raw[i * size:(i + 1) * size])
+        return smooth_sky(img, sky) if sky else img
+    return len(raw) // size, get
 
 
 def clip_reel(spec):
-    n, get = load_clip(spec["clip"], spec["start"], spec.get("crop", H))
+    n, get = load_clip(spec["clip"], spec["start"], spec.get("crop", H), spec.get("sky", 0))
     hold, play = spec["hold"], n / FPS
     length = hold + play + spec["tail"]
     hit = hold + spec["impact"] - spec["start"]
