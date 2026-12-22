@@ -35,11 +35,11 @@ REELS = {
         "clip": "boss-laundry-clip", "start": 0.55, "hold": 2.0, "tail": 3.0, "impact": 1.6, "boss": "LAUNDRY · LVL 99",
         "text": [(0, 3.0, "Tonight's final boss: *the laundry*"), (5.5, 9, "Next boss: *folding it*")]},
     "boss-leftovers": {
-        "clip": "boss-leftovers-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 1.6, "boss": "LEFTOVERS · LVL 99",
+        "clip": "boss-leftovers-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 2.05, "boss": "LEFTOVERS · LVL 99",
         "text": [(0, 3.0, "Dec 27 boss fight: *the leftovers*"), (6.1, 9.9, "Which boss is *winning* at your house?")]},
     "level-up": {
-        "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.2, "impact": 1.2, "stamp": "LEVEL 10",
-        "text": [(0, 2.8, "One workout away from *Level 10*"), (5.6, 9.9, "What would *you* level up first?")]},
+        "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.4, "impact": 2.45, "stamp": "LEVEL 10",
+        "text": [(0, 2.8, "One workout away from *Level 10*"), (6.1, 9.9, "What would *you* level up first?")]},
     "garage-dawn": {
         "scene": "garage-dawn", "length": 12.0, "dust": "gold", "notes": "warm",
         "camera": [(0, 900, 1060, 1.5), (3.0, 880, 1040, 1.42), (5.6, 540, 960, 1.0), (12, 540, 1000, 1.05)],
