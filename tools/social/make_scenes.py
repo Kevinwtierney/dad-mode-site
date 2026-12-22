@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_hooks import clamp, ease, faded, pop, stamp  # noqa: E402
+from make_music import track  # noqa: E402
 from make_reel import FPS, H, LIME, ROOT, TEXT, W, font, wrap_words  # noqa: E402
 
 ART = ROOT / "social" / "art" / "workout"
@@ -32,6 +33,7 @@ RATE = 44100
 # clip Reels: hold the first frame, play the clip, hold the last frame.
 # pan Reels: camera keys (time, centre x, centre y, zoom) over the 1536x1920 painting, and
 # optionally a clip that takes over at "clip_at".
+# "then" is a second clip that carries on from the first one's last frame. "music" names a track in make_music.py.
 REELS = {
     "boss-laundry": {
         "clip": "boss-laundry-clip", "start": 0.55, "hold": 2.0, "tail": 3.0, "impact": 1.6, "boss": "LAUNDRY · LVL 99",
@@ -43,41 +45,51 @@ REELS = {
         "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.4, "impact": 2.45, "stamp": "LEVEL 10",
         "text": [(0, 2.8, "One workout away from *Level 10*"), (6.1, 9.9, "What would *you* level up first?")]},
     "boss-snooze": {
-        "clip": "boss-snooze-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 1.97, "crop": 1738, "boss": "SNOOZE · LVL 99",
-        "text": [(0, 3.0, "5:30 AM boss fight:|*the snooze button*"), (6.1, 9.9, "What time is|*your* alarm set for?")]},
+        "clip": "boss-snooze-clip", "then": "boss-snooze-clip-2", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 1.97, "crop": 1738,
+        "boss": "SNOOZE · LVL 99", "music": "arcade",
+        "text": [(0, 3.0, "5:30 AM boss fight:|*the snooze button*"), (6.5, 9.6, "Wait.|*Round two?*"),
+                 (9.8, 13.1, "What time is|*your* alarm set for?")]},
     "boss-snow": {
-        "clip": "boss-snow-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 1.17, "crop": 1722, "sky": 650, "boss": "DRIVEWAY · LVL 50",
-        "text": [(0, 3.0, "January boss fight:|*the driveway*"), (6.1, 9.9, "Yes, shoveling|*counts as a workout*")]},
+        "clip": "boss-snow-clip", "then": "boss-snow-clip-2", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 1.17, "crop": 1722, "sky": 650,
+        "boss": "DRIVEWAY · LVL 50", "music": "epic",
+        "text": [(0, 3.0, "January boss fight:|*the driveway*"), (6.6, 9.6, "The snow plow has|*entered the fight*"),
+                 (9.8, 13.1, "Yes, shoveling|*counts as a workout*")]},
     "cookie-mission": {
-        "scene": "cookie-mission", "clip": "cookie-mission-clip", "clip_at": 2.0, "title_y": 150, "length": 9.0, "dust": "gold", "notes": "bells",
-        "camera": [(0, 700, 960, 1.15), (2.0, 790, 960, 1.0), (9.0, 790, 960, 1.0)],
+        "scene": "cookie-mission", "clip": "cookie-mission-clip", "then": "cookie-mission-clip-2", "clip_at": 2.0, "title_y": 150,
+        "length": 13.0, "dust": "gold", "music": "sneak", "quiet": [(3.6, 4.7)],
+        "camera": [(0, 700, 960, 1.15), (2.0, 790, 960, 1.0), (13.0, 790, 960, 1.0)],
         "text": [(0, 2.2, "Dec 24, 11:58 PM.|*Operation Cookie.*"), (2.3, 5.6, "Stealth level:|*zero*"),
-                 (5.7, 9.0, "How many did|*you* eat? Be honest.")]},
+                 (5.9, 9.3, "The witness wants|*the whole plate*"), (9.5, 13.0, "How many did|*you* eat? Be honest.")]},
     "kid-press": {
-        "scene": "kid-press", "clip": "kid-press-clip", "clip_at": 1.6, "title_y": 150, "length": 9.0, "dust": "gold", "notes": "warm",
-        "camera": [(0, 790, 960, 1.1), (1.6, 790, 960, 1.0), (9.0, 790, 960, 1.0)],
-        "text": [(0, 2.8, "My weights get|*heavier every year*"), (2.9, 5.8, "It's called|*progressive overload*"),
-                 (5.9, 9.0, "Tag a dad with|*growing weights*")]},
+        "scene": "kid-press", "clip": "kid-press-clip", "then": "kid-press-clip-2", "clip_at": 1.6, "title_y": 150,
+        "length": 12.8, "dust": "gold", "music": "sunny",
+        "camera": [(0, 790, 960, 1.1), (1.6, 790, 960, 1.0), (12.8, 790, 960, 1.0)],
+        "text": [(0, 2.8, "My weights get|*heavier every year*"), (2.9, 5.7, "It's called|*progressive overload*"),
+                 (5.9, 9.2, "New max:|*one very proud kid*"), (9.4, 12.8, "Tag a dad with|*growing weights*")]},
     "stroller-hill": {
-        "scene": "stroller-hill", "clip": "stroller-hill-clip", "clip_at": 1.4, "title_y": 190, "length": 8.8, "dust": "gold", "notes": "warm",
-        "camera": [(0, 690, 960, 1.1), (1.4, 690, 960, 1.0), (8.8, 690, 960, 1.0)],
+        "scene": "stroller-hill", "clip": "stroller-hill-clip", "then": "stroller-hill-clip-2", "clip_at": 1.4, "title_y": 190,
+        "length": 12.6, "dust": "gold", "music": "sprint",
+        "camera": [(0, 690, 960, 1.1), (1.4, 690, 960, 1.0), (12.6, 690, 960, 1.0)],
         "text": [(0, 2.8, "He thinks it's a walk.|*It's sprints.*"), (2.9, 5.6, "My coach is 3|*and buckled in*"),
-                 (5.7, 8.8, "Send this to|*a stroller athlete*")]},
+                 (5.8, 9.0, "Coach says|*one more lap*"), (9.2, 12.6, "Send this to|*a stroller athlete*")]},
     "dad-stats": {
-        "scene": "dad-stats", "clip": "dad-stats-clip", "clip_at": 1.8, "title_y": 190, "length": 10.5, "dust": "gold", "notes": "warm",
-        "camera": [(0, 768, 1000, 1.18), (1.8, 768, 960, 1.0), (10.5, 768, 960, 1.0)],
+        "scene": "dad-stats", "clip": "dad-stats-clip", "then": "dad-stats-clip-2", "clip_at": 1.8, "title_y": 190,
+        "length": 13.4, "dust": "gold", "music": "awards",
+        "camera": [(0, 768, 1000, 1.18), (1.8, 768, 960, 1.0), (13.4, 768, 960, 1.0)],
         "text": [(0, 1.9, "My 2026|*dad stats*"), (2.0, 3.9, "Coffees reheated:|*611*"), (4.0, 5.9, "Full nights of sleep:|*4*"),
-                 (6.0, 7.9, "Showed up anyway:|*365*"), (8.0, 10.5, "What's *your*|top stat?")]},
+                 (6.0, 8.2, "Laundry folded:|*loading...*"), (8.3, 10.3, "Showed up anyway:|*365*"), (10.4, 13.4, "What's *your*|top stat?")]},
     "nye-nine": {
-        "scene": "nye-nine", "clip": "nye-nine-clip", "clip_at": 1.8, "title_y": 190, "length": 9.0, "dust": "gold", "notes": "bells",
-        "camera": [(0, 762, 960, 1.12), (1.8, 762, 960, 1.0), (9.0, 762, 960, 1.0)],
+        "scene": "nye-nine", "clip": "nye-nine-clip", "then": "nye-nine-clip-2", "clip_at": 1.8, "title_y": 190,
+        "length": 13.0, "dust": "gold", "music": "party",
+        "camera": [(0, 762, 960, 1.12), (1.8, 762, 960, 1.0), (13.0, 762, 960, 1.0)],
         "text": [(0, 2.4, "New Year's Eve,|*8:59 PM*"), (2.5, 5.7, "Only one of us|*will see midnight*"),
-                 (5.8, 9.0, "Happy New Year from|*the 9 PM club*")]},
+                 (5.9, 9.2, "Update:|*neither of us did*"), (9.4, 13.0, "Happy New Year from|*the 9 PM club*")]},
     "one-more-story": {
-        "scene": "one-more-story", "clip": "one-more-story-clip", "clip_at": 1.8, "title_y": 190, "length": 9.5, "dust": "gold", "notes": "warm",
-        "camera": [(0, 845, 960, 1.12), (1.8, 845, 960, 1.0), (9.5, 845, 960, 1.0)],
+        "scene": "one-more-story", "clip": "one-more-story-clip", "then": "one-more-story-clip-2", "clip_at": 1.8, "title_y": 190,
+        "length": 13.2, "dust": "gold", "music": "lullaby",
+        "camera": [(0, 845, 960, 1.12), (1.8, 845, 960, 1.0), (13.2, 845, 960, 1.0)],
         "text": [(0, 2.6, "Bedtime.|*One more story.*"), (2.7, 5.6, "One more set,|*very quietly*"),
-                 (5.7, 9.5, "He'll be too big|for this *one day*")]},
+                 (5.9, 9.0, "Escape attempt:|*failed*"), (9.2, 13.2, "He'll be too big|for this *one day*")]},
     "garage-dawn": {
         "scene": "garage-dawn", "clip": "garage-dawn-clip", "clip_at": 5.0, "title_y": 215, "length": 12.0, "dust": "gold", "notes": "warm",
         "camera": [(0, 900, 1060, 1.5), (2.8, 880, 1040, 1.42), (5.0, 540, 960, 1.0), (12, 540, 960, 1.0)],
@@ -281,8 +293,23 @@ def load_clip(name, start=0, crop=H, sky=0):
     return len(raw) // size, get
 
 
+def load_clips(spec):
+    """The scene's clip, followed by its "then" clip, which starts on the first one's last frame."""
+    n, get = load_clip(spec["clip"], spec.get("start", 0), spec.get("crop", H), spec.get("sky", 0))
+    if not spec.get("then"):
+        return n, get
+    m, more = load_clip(spec["then"])
+
+    def frame(i):
+        if i < n:
+            return get(i)
+        k = i - n + 1
+        return Image.blend(get(n - 1), more(k), k / 5) if k < 5 else more(k)
+    return n + m - 1, frame
+
+
 def clip_reel(spec):
-    n, get = load_clip(spec["clip"], spec["start"], spec.get("crop", H), spec.get("sky", 0))
+    n, get = load_clips(spec)
     hold, play = spec["hold"], n / FPS
     length = hold + play + spec["tail"]
     hit = hold + spec["impact"] - spec["start"]
@@ -302,7 +329,7 @@ def clip_reel(spec):
                 title(frame, words, 270, alpha=text_alpha(t, a, b, length))
         if spec.get("boss"):
             boss_bar(frame, spec["boss"], 1 - ease((t - hit) / 0.5), min(1.0, clamp((hit + 1.3 - t) / 0.3)))
-            if hit + 1.2 < t < hold + play + 0.05:
+            if hit + 1.2 < t < min(hold + play + 0.05, hit + 3.4):
                 stamp(frame, "BOSS DEFEATED", W // 2, 420, t - hit - 1.2, color=LIME, size=130, angle=-5)
         elif hit + 0.8 < t < hold + play + 0.45:
             stamp(frame, spec["stamp"], W // 2, 430, t - hit - 0.8, color=LIME, size=190, angle=-5)
@@ -314,7 +341,7 @@ def clip_reel(spec):
 def pan_reel(spec):
     img = Image.open(ART / f"{spec['scene']}.png").convert("RGB")
     shade, dust, length = top_shade(), Dust(spec["dust"]), spec["length"]
-    n, get = load_clip(spec["clip"]) if spec.get("clip") else (0, None)
+    n, get = load_clips(spec) if spec.get("clip") else (0, None)
 
     def picture(t):
         """The camera move over the painting, then the clip that starts on the same framing, then its last frame."""
@@ -368,6 +395,26 @@ def soft_music(length, kind):
         t, i = t + step, i + 1
     fade = int(RATE * 0.8)
     buf[-fade:] *= np.linspace(1, 0, fade)
+    return buf
+
+
+def clip_sound(clip, start=0):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", str(ART / f"{clip}.mp4"), "-ac", "1", "-ar", str(RATE),
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16) / 32768
+
+
+def boss_track(spec, length, hit):
+    """The Reel's own track, dropping out for the big hit, under the clips' sound effects."""
+    buf = 0.55 * track(spec["music"], length, [(hit - 0.3, hit + 1.0)])
+    for k, hz in enumerate((523, 659, 784, 1047)):         # victory jingle
+        tone(buf, hit + 1.2 + 0.11 * k, hz, 0.13, 5)
+    first = clip_sound(spec["clip"], spec["start"])
+    at = int(spec["hold"] * RATE)
+    for fx in [first] + ([clip_sound(spec["then"])] if spec.get("then") else []):
+        fx = fx[:len(buf) - at]
+        buf[at:at + len(fx)] += 0.8 * fx
+        at += len(first)
     return buf
 
 
@@ -450,10 +497,15 @@ def main():
     proc.stdin.close()
     if proc.wait():
         sys.exit("ffmpeg failed")
-    write_wav(wav, game_music(length, hit, ART / f"{spec['clip']}.mp4", spec["start"], spec["hold"])
-              if "hold" in spec else soft_music(length, spec["notes"]))
+    if "music" in spec:
+        sound = boss_track(spec, length, hit) if "hold" in spec else track(spec["music"], length, spec.get("quiet", ()))
+    elif "hold" in spec:
+        sound = game_music(length, hit, ART / f"{spec['clip']}.mp4", spec["start"], spec["hold"])
+    else:
+        sound = soft_music(length, spec["notes"])
+    write_wav(wav, sound)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(wav), "-c:v", "copy", "-c:a", "aac",
-                    "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out / "reel.mp4")], check=True)
+                    "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "44100", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out / "reel.mp4")], check=True)
     silent.unlink()
     wav.unlink()
     print(json.dumps({"id": args.id, "seconds": round(length, 2)}))
