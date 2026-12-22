@@ -55,7 +55,7 @@ REELS = {
         "text": [(0, 3.0, "January boss fight:|*the driveway*"), (6.6, 9.6, "The snow plow has|*entered the fight*"),
                  (9.8, 13.1, "Yes, shoveling|*counts as a workout*")]},
     "cookie-mission": {
-        "scene": "cookie-mission", "clip": "cookie-mission-clip", "then": "cookie-mission-clip-2", "clip_at": 2.0, "title_y": 150,
+        "scene": "cookie-mission", "clip": "cookie-mission-clip", "then": "cookie-mission-clip-2", "clip_at": 2.0, "title_y": 100, "brand_y": 1500,
         "length": 13.0, "dust": "gold", "music": "sneak", "quiet": [(3.6, 4.7)],
         "camera": [(0, 700, 960, 1.15), (2.0, 790, 960, 1.0), (13.0, 790, 960, 1.0)],
         "text": [(0, 2.2, "Dec 24, 11:58 PM.|*Operation Cookie.*"), (2.3, 5.6, "Stealth level:|*zero*"),
@@ -314,6 +314,7 @@ def clip_reel(spec):
     length = hold + play + spec["tail"]
     hit = hold + spec["impact"] - spec["start"]
     shade = top_shade(110)
+    stamp_end = min([hold + play + 0.05] + [a - 0.05 for a, _, _ in spec["text"] if a > hit])
 
     def draw(t):
         i = int(round((t - hold) * FPS))
@@ -329,7 +330,7 @@ def clip_reel(spec):
                 title(frame, words, 270, alpha=text_alpha(t, a, b, length))
         if spec.get("boss"):
             boss_bar(frame, spec["boss"], 1 - ease((t - hit) / 0.5), min(1.0, clamp((hit + 1.3 - t) / 0.3)))
-            if hit + 1.2 < t < min(hold + play + 0.05, hit + 3.4):
+            if hit + 1.2 < t < stamp_end:
                 stamp(frame, "BOSS DEFEATED", W // 2, 420, t - hit - 1.2, color=LIME, size=130, angle=-5)
         elif hit + 0.8 < t < hold + play + 0.45:
             stamp(frame, spec["stamp"], W // 2, 430, t - hit - 0.8, color=LIME, size=190, angle=-5)
@@ -362,7 +363,7 @@ def pan_reel(spec):
         for a, b, words in spec["text"]:
             if a <= t < b or (b >= length and t >= a):
                 title(frame, words, spec.get("title_y", 270), alpha=text_alpha(t, a, b, length))
-        small_line(frame, BRAND, spec.get("title_y", 270) + 255, ease((t - length + 1.9) / 0.3))
+        small_line(frame, BRAND, spec.get("brand_y", spec.get("title_y", 270) + 255), ease((t - length + 1.9) / 0.3))
         return frame.convert("RGB")
     return draw, length
 
