@@ -1,0 +1,62 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 335,
+ "images": [
+  {
+   "kind": "video",
+   "name": "cookie-mission-clip-2",
+   "first": "social/art/workout/cookie-mission-2-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene on Christmas Eve night. The young son, a small cartoon child in dinosaur pajamas, happily takes the whole plate of cookies with both hands and trots away with it out of the picture. The dad is left standing with empty hands. He looks at his hands, looks at the camera with a stunned face, then shrugs and laughs. Tree lights twinkle. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "boss-snooze-clip-2",
+   "first": "social/art/workout/boss-snooze-2-first.jpg",
+   "seconds": 4,
+   "prompt": "The small dented alarm clock on the floor twitches, its face lights up red again and it hops and rattles angrily. The proud cartoon dad jumps in surprise, looks down at it, then calmly sets the glowing lime kettlebell down on top of it. The light goes out and a little puff of smoke comes out. The dad dusts off his hands and grins. Feathers drift down. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "kid-press-clip-2",
+   "first": "social/art/workout/kid-press-2-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene. The dad gently lowers his laughing young son down to sit safely on his belly. The small cartoon child in dinosaur pajamas sits up tall and flexes both arms like a proud strongman. The dad laughs, and his tired arms flop out to the sides on the rug. Dust drifts in the sunbeams. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "stroller-hill-clip-2",
+   "first": "social/art/workout/stroller-hill-2-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene. The young son, a small cartoon child buckled safely in the stroller, throws both arms up and cheers for more. The dad slows down and stops, leans on the stroller handle and catches his breath, puffing. The child turns, points ahead again with a big smile. The dad laughs and shakes his head. Leaves drift past. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "dad-stats-clip-2",
+   "first": "social/art/workout/dad-stats-2-first.jpg",
+   "seconds": 4,
+   "prompt": "The cartoon dad proudly holds his coffee mug high. Behind him the huge pile of laundry wobbles, tips over and buries him up to his chest in soft clothes. The mug stays safely raised above the pile and does not spill. A sock lands on his crown. He looks at the camera, unbothered, and smiles. Gold confetti keeps falling. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "nye-nine-clip-2",
+   "first": "social/art/workout/nye-nine-2-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene on New Year's Eve. The dad sleeps on the couch. The young son, a small cartoon child in dinosaur pajamas and party hat, pulls a cozy blanket over the dad, sits down close beside him, gives a huge yawn, leans his head on the dad's arm and falls asleep too. The last confetti settles. Lights glow softly. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "boss-snow-clip-2",
+   "first": "social/art/workout/boss-snow-2-first.jpg",
+   "seconds": 4,
+   "prompt": "The cartoon dad smiles proudly at his clean driveway. A big orange snow plow truck drives by on the street behind him and throws a huge wave of snow across the driveway, covering it again and covering the dad in snow. The truck is gone. The dad stands still under a layer of snow, only his face showing, blinks and stares at the camera with a deadpan look. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "one-more-story-clip-2",
+   "first": "social/art/workout/one-more-story-2-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene at bedtime. The dad slowly and carefully tries to slide his arm out from behind his sleeping young son. The small cartoon child, still asleep, hugs the dad's arm tighter and snuggles in. The dad freezes, smiles softly, gives up, leans his head back on the pillow and closes his eyes. Star lights glow on the wall. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  }
+ ]
+}
