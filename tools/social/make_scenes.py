@@ -3,6 +3,7 @@
 
   python3 tools/social/make_scenes.py boss-laundry [--stills]   # Reel -> social/queue/<id>/
   python3 tools/social/make_scenes.py --image xmas-morning      # 1080x1350 titled image
+  python3 tools/social/make_scenes.py --carousel nap-time       # numbered 1080x1350 slides
 
 Boss-style scenes play a Runway clip with game overlays. Story scenes pan and zoom over the painting,
 with drifting dust or snow, and can hand over to a clip. Music and effects are synthesized (no licences).
@@ -67,19 +68,52 @@ IMAGES = {
     "mirror-legend": ("mirror-legend", "Level 1 dad. *Level 40 mindset.*"),
 }
 
+# story carousels: (scene, title or None for finished posters, line at the bottom or None)
+CAROUSELS = {
+    "nap-time": [
+        ("nap-1-door", "Kid's asleep.|*You have 20 minutes.*", "Swipe quietly"),
+        ("nap-2-squat", "Goblet squat *x 10.*|No grunting.", "Heels down · chest up"),
+        ("nap-3-lunge", "Reverse lunge *x 8 each leg.*|Mind the duck.", "Step back · lower your knee softly"),
+        ("nap-4-stepup", "Step-up *x 8 each leg.*|Don't wake the dog.", "Whole foot on the step"),
+        ("nap-5-wallsit", "Wall sit, 30 seconds. *Was that a cry?*", "Back flat · knees at 90"),
+        ("legs-sheet", None, "3 rounds · save it for the next nap")],
+    "boot-camp": [
+        ("bootcamp-sergeant", "My drill sergeant is *3 years old*", "Swipe for orders"),
+        ("camp-2-wakeup", "He doesn't believe in *snooze buttons*", None),
+        ("camp-3-crawl", "He builds the course. *I just survive it.*", None),
+        ("camp-4-again", "I asked for a break. *He said \"again.\"*", None),
+        ("camp-5-together", "Then he got down and *did it with me*", None),
+        ("bootcamp-sheet", None, "4 rounds · save it for the weekend")],
+    "quests": [
+        ("quest-mountain", "No resolutions. *Quests.*", "Swipe to start"),
+        ("quest-2-promise", "January:|*one giant promise*", None),
+        ("quest-3-coatrack", "February:|*a very nice coat rack*", None),
+        ("quest-4-smallwins", "So shrink it.|*3 small wins a week.*", None),
+        ("quest-5-campfire", "Rough week?|*New quests on Monday.*", None),
+        ("quest-6-ask", "What's your|*first quest* of 2027?", "Tell us in the comments")],
+    "which-dad": [
+        ("mirror-legend", "Level 1 dad. *Level 40 mindset.*", "Swipe to level up"),
+        ("rank-2-rookie", "Level 1: *Rookie Dad.*|Stairs count as cardio.", None),
+        ("rank-3-weekend", "Level 10: *Weekend Warrior.*|One trip. Always.", None),
+        ("rank-4-grill", "Level 20: *Grill Master.*|Flips and presses.", None),
+        ("rank-5-iron", "Level 30: *Iron Dad.*|Doubles as a playground.", None),
+        ("rank-6-legend", "Level 40: *Dad Mode Legend.*|Which one are you?", "Comment your level")],
+}
+
 
 def title(frame, text, y, max_size=124, alpha=1.0, width=960):
     """Up to 2 balanced lines with a soft dark halo, readable over any painting."""
     if alpha <= 0:
         return
     size = max_size
+    parts = text.upper().split("|")                       # "|" forces the line break
     while True:
         f = font("head", size)
-        lines = wrap_words(text.upper(), f, width)
+        lines = [line for part in parts for line in wrap_words(part, f, width)]
         if len(lines) <= 2 or size <= 60:
             break
         size -= 4
-    if len(lines) == 2:                                   # narrow the column so the lines balance
+    if len(lines) == 2 and len(parts) == 1:               # narrow the column so the lines balance
         w = width
         while len(wrap_words(text.upper(), f, w - 20)) == 2:
             w -= 20
@@ -99,6 +133,23 @@ def title(frame, text, y, max_size=124, alpha=1.0, width=960):
     halo = halo.filter(ImageFilter.GaussianBlur(11))
     halo.alpha_composite(box)
     frame.alpha_composite(faded(halo, alpha), (0, y - 40))
+
+
+def slide(scene, words, line):
+    frame = Image.open(ART / f"{scene}.png").convert("RGBA").resize((1080, 1350), Image.LANCZOS)
+    if words:
+        frame.alpha_composite(top_shade(150, 460).crop((0, 0, 1080, 1350)))
+        title(frame, words, 62, max_size=112)
+    if line:
+        f = font("semi", 46)
+        w = f.getlength(line.upper()) + 72
+        pill = Image.new("RGBA", (1080, 1350), (0, 0, 0, 0))
+        d = ImageDraw.Draw(pill)
+        d.rounded_rectangle(((1080 - w) / 2, 1240, (1080 + w) / 2, 1312), radius=36, fill=(10, 14, 8, 225),
+                            outline=(*LIME, 255), width=3)
+        d.text((540, 1276), line.upper(), font=f, fill=(*TEXT, 255), anchor="mm")
+        frame.alpha_composite(pill)
+    return frame.convert("RGB")
 
 
 def top_shade(strength=150, height=760):
@@ -305,13 +356,18 @@ def write_wav(path, buf):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("id", choices=sorted({*REELS, *IMAGES}))
+    parser.add_argument("id", choices=sorted({*REELS, *IMAGES, *CAROUSELS}))
     parser.add_argument("--image", action="store_true")
+    parser.add_argument("--carousel", action="store_true")
     parser.add_argument("--stills", action="store_true", help="only write a contact sheet")
     parser.add_argument("--out")
     args = parser.parse_args()
     out = Path(args.out or ROOT / "social" / "queue" / f"scene-{args.id}")
     out.mkdir(parents=True, exist_ok=True)
+    if args.carousel:
+        for i, parts in enumerate(CAROUSELS[args.id], 1):
+            slide(*parts).save(out / f"slide-{i}.jpg", quality=93)
+        return
     if args.image:
         name, words = IMAGES[args.id]
         frame = Image.open(ART / f"{name}.png").convert("RGBA").resize((1080, 1350), Image.LANCZOS)
