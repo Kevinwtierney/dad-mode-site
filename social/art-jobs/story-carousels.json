@@ -1,0 +1,168 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 100,
+ "images": [
+  {
+   "name": "nap-1-door",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), sneaking out of a dim nursery on tiptoe like a movie spy, holding his sneakers in one hand and gently closing the door with the other, finger to his lips, wide careful eyes looking at the camera. Behind him in the soft blue night-light glow, a baby sleeps in a crib under a star mobile. Warm hallway light across his face. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "nap-2-squat",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), at the bottom of a deep goblet squat with correct form, holding one kettlebell vertically at his chest with both hands, heels flat, chest up, in a quiet sunlit hallway, a glowing baby monitor on the floor in the foreground, stuffed animals lined up along the wall watching like an audience. Cheeks puffed, trying to be silent. Low camera angle. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "nap-3-lunge",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), in a reverse lunge with correct form, front shin vertical, back knee just above the floor, hands on hips, in a living room minefield of scattered toy blocks and a squeaky rubber duck right beside his back knee. He stares at the duck in terror. Toy blocks big and blurry in the foreground, sunbeams through curtains. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "nap-4-stepup",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), doing a step-up on the bottom stair of a wooden staircase, one foot planted flat on the step, driving up tall, the other knee lifted, one dumbbell in each hand. A sleeping golden dog is stretched across the floor beside the stairs and a laundry basket sits on the steps above. Dramatic light from an upstairs window, seen from a low angle. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "nap-5-wallsit",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), in a wall sit with correct form, back flat against a hallway wall, thighs parallel to the floor, knees at ninety degrees, legs shaking, sweating, holding a baby monitor close to his ear with a frozen look of dread, its lights glowing red on his face. The nursery door in the background is open just a crack with light spilling out. Funny thriller movie mood. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "camp-2-wakeup",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "Dark bedroom before sunrise. The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), jolting awake in bed under a tangled blanket, hair wild, eyes huge. Standing on the floor beside the bed is the small toddler from the second reference, fully dressed in dinosaur pajamas and rain boots, wearing an oversized drill sergeant hat with a whistle around his neck, blowing the whistle with puffed cheeks and holding a flashlight that lights up the dad's shocked face. An alarm clock with a blank face in the foreground. Epic, funny war movie mood. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "camp-3-crawl",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), muddy, army-crawling on his elbows through a backyard obstacle course toward the camera, under a low string of hanging laundry, past a plastic slide, hula hoops and toy trucks. Beside the course marches the small toddler from the second reference, fully dressed in dinosaur pajamas and rain boots, wearing an oversized drill sergeant hat with a whistle around his neck, pointing the way forward. Mud splashes toward the camera, golden sunrise fog, very low ground-level angle. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "camp-4-again",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), collapsed flat on his back on muddy grass, exhausted, arms spread, one hand weakly raised asking for mercy. Standing next to him with arms crossed and a very serious face is the small toddler from the second reference, fully dressed in dinosaur pajamas and rain boots, wearing an oversized drill sergeant hat with a whistle around his neck, looking down at him, unimpressed, a juice box in one hand. Heroic low angle making the toddler look like a towering general, sun rays behind him. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "camp-5-together",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), holding a straight-arm plank on the grass, muddy and smiling with surprise as he looks sideways at the small toddler from the second reference, fully dressed in dinosaur pajamas and rain boots, wearing an oversized drill sergeant hat with a whistle around his neck, who has put the whistle down and is copying him in his own wobbly little plank right beside him, grinning. Warm golden morning light, dew sparkling, swing set in the soft background. Tender, heartwarming family moment. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "quest-2-promise",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), straining to carry a gigantic round boulder on his back up a steep snowy hill, knees bent, sweating, face red, with party streamers and confetti from New Year's Eve still stuck in his hair. Fireworks in a dark blue sky. The boulder is absurdly huge compared to him. Epic, funny. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "quest-3-coatrack",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "A sad, dusty treadmill in a dim bedroom corner on a rainy winter day, completely buried in hanging coats, shirts, towels and a kid's superhero cape, with a cobweb and a teddy bear sitting on the running belt, lit by one dramatic beam of light like an ancient ruin. In the background The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), holding one more shirt on a hanger and looking guiltily at the camera. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "quest-4-smallwins",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), triumphantly planting a glowing lime green flag on top of a small, easy hill made of laundry and toy blocks, one fist in the air, big grin. Exactly two more small hills behind him along a glowing lime path, each with a flag. Bright sunrise, clouds, sparkles, heroic low angle like a mountaineer photo. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "quest-5-campfire",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), sitting relaxed on a log at a small campfire beside a glowing lime green mountain path at night, tired but smiling, roasting a marshmallow, his backpack stuffed with diapers next to him. One unlit flag leans on the log. Ahead, the path continues and a new sunrise is just starting behind the toy mountain. Cozy, hopeful mood. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "quest-6-ask",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "@toddler-stand"
+   ],
+   "prompt": "The same cartoon dad from the reference image: same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents and the same slight dad belly (not ripped), kneeling on a mountain ledge at sunrise, and the small toddler from the second reference, fully dressed in dinosaur pajamas and a tiny explorer hat, handing him a glowing lime green blank flag. Both smile. A vast colorful landscape of toy mountains stretches out behind them. Emotional adventure movie poster. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "rank-2-rookie",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "tools/social/art/dad-1.png"
+   ],
+   "prompt": "The same cartoon dad from the first reference image (same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents), with the body build of the second reference image, halfway up a staircase at home, bent over and out of breath, clinging to the banister with one hand and holding a single sock in the other, as if he had climbed a mountain. The stairs seem endless and dramatic. Laundry basket at the bottom, funny epic mood, cool morning light. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "rank-3-weekend",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "tools/social/art/dad-2.png"
+   ],
+   "prompt": "The same cartoon dad from the first reference image (same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents), with the body build of the second reference image, striding from the car to the house carrying every grocery bag in one trip, ten bags hanging from both arms, a watermelon under one arm and a baguette held under his chin, determined grin. Low hero angle on a suburban driveway, golden afternoon light, an orange rolling toward the camera. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "rank-4-grill",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "tools/social/art/dad-3.png"
+   ],
+   "prompt": "The same cartoon dad from the first reference image (same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents), with the body build of the second reference image, in a bold grilling apron over his t-shirt at a flaming backyard barbecue, flipping a burger high in the air with one hand while doing a one-arm kettlebell overhead press with the other, sparks and smoke swirling, string lights at dusk. Confident smile. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "rank-5-iron",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "tools/social/art/dad-4.png"
+   ],
+   "prompt": "The same cartoon dad from the first reference image (same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents), with the body build of the second reference image, in a backyard, one arm out to the side with two laughing, fully dressed cartoon children hanging from his flexed arm like a pull-up bar, his other hand calmly holding a coffee mug. A trampoline and trees behind, bright heroic sunset rim light, low angle. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  },
+  {
+   "name": "rank-6-legend",
+   "engine": "gpt2",
+   "refs": [
+    "@full-body",
+    "tools/social/art/dad-5.png"
+   ],
+   "prompt": "The same cartoon dad from the first reference image (same face, short dark brown hair, stubble, gray t-shirt, charcoal shorts, gray sneakers with lime green accents), with the body build of the second reference image, standing on the front porch at sunrise like a superhero, hands on hips, a bath towel tied around his neck as a cape blowing in the wind, lime green energy glowing around him, a baby carrier with a sleeping baby on his chest, a trash bag in one hand. Low epic angle, lawn toys in the foreground. Leave the top quarter of the image simple and uncluttered for a title, with heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth with foreground, midground and background, dramatic cinematic lighting, rim light, rich texture, dynamic camera angle. Clearly a cartoon, not a photo. Tall portrait composition. No logos, no brand names, no striped sportswear, no watermark."
+  }
+ ]
+}
