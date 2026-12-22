@@ -42,6 +42,42 @@ REELS = {
     "level-up": {
         "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.4, "impact": 2.45, "stamp": "LEVEL 10",
         "text": [(0, 2.8, "One workout away from *Level 10*"), (6.1, 9.9, "What would *you* level up first?")]},
+    "boss-snooze": {
+        "clip": "boss-snooze-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 2.0, "crop": 1750, "boss": "SNOOZE · LVL 99",
+        "text": [(0, 3.0, "5:30 AM boss fight:|*the snooze button*"), (6.1, 9.9, "What time is|*your* alarm set for?")]},
+    "boss-snow": {
+        "clip": "boss-snow-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 2.0, "crop": 1750, "boss": "DRIVEWAY · LVL 50",
+        "text": [(0, 3.0, "January boss fight:|*the driveway*"), (6.1, 9.9, "Yes, shoveling|*counts as a workout*")]},
+    "cookie-mission": {
+        "scene": "cookie-mission", "clip": "cookie-mission-clip", "clip_at": 2.0, "title_y": 190, "length": 9.0, "dust": "gold", "notes": "bells",
+        "camera": [(0, 700, 960, 1.15), (2.0, 790, 960, 1.0), (9.0, 790, 960, 1.0)],
+        "text": [(0, 2.2, "Dec 24, 11:58 PM.|*Operation Cookie.*"), (2.3, 5.6, "Stealth level:|*zero*"),
+                 (5.7, 9.0, "How many did|*you* eat? Be honest.")]},
+    "kid-press": {
+        "scene": "kid-press", "clip": "kid-press-clip", "clip_at": 1.6, "title_y": 190, "length": 9.0, "dust": "gold", "notes": "warm",
+        "camera": [(0, 790, 960, 1.1), (1.6, 790, 960, 1.0), (9.0, 790, 960, 1.0)],
+        "text": [(0, 2.8, "My weights get|*heavier every year*"), (2.9, 5.8, "It's called|*progressive overload*"),
+                 (5.9, 9.0, "Tag a dad with|*growing weights*")]},
+    "stroller-hill": {
+        "scene": "stroller-hill", "clip": "stroller-hill-clip", "clip_at": 1.4, "title_y": 190, "length": 8.8, "dust": "gold", "notes": "warm",
+        "camera": [(0, 690, 960, 1.1), (1.4, 690, 960, 1.0), (8.8, 690, 960, 1.0)],
+        "text": [(0, 2.8, "He thinks it's a walk.|*It's sprints.*"), (2.9, 5.6, "My coach is 3|*and buckled in*"),
+                 (5.7, 8.8, "Send this to|*a stroller athlete*")]},
+    "dad-stats": {
+        "scene": "dad-stats", "clip": "dad-stats-clip", "clip_at": 1.8, "title_y": 190, "length": 10.5, "dust": "gold", "notes": "warm",
+        "camera": [(0, 768, 1000, 1.18), (1.8, 768, 960, 1.0), (10.5, 768, 960, 1.0)],
+        "text": [(0, 1.9, "My 2026|*dad stats*"), (2.0, 3.9, "Coffees reheated:|*611*"), (4.0, 5.9, "Full nights of sleep:|*4*"),
+                 (6.0, 7.9, "Showed up anyway:|*365*"), (8.0, 10.5, "What's *your*|top stat?")]},
+    "nye-nine": {
+        "scene": "nye-nine", "clip": "nye-nine-clip", "clip_at": 1.8, "title_y": 190, "length": 9.0, "dust": "gold", "notes": "bells",
+        "camera": [(0, 762, 960, 1.12), (1.8, 762, 960, 1.0), (9.0, 762, 960, 1.0)],
+        "text": [(0, 2.4, "New Year's Eve,|*8:59 PM*"), (2.5, 5.7, "Only one of us|*will see midnight*"),
+                 (5.8, 9.0, "Happy New Year from|*the 9 PM club*")]},
+    "one-more-story": {
+        "scene": "one-more-story", "clip": "one-more-story-clip", "clip_at": 1.8, "title_y": 190, "length": 9.5, "dust": "gold", "notes": "warm",
+        "camera": [(0, 845, 960, 1.12), (1.8, 845, 960, 1.0), (9.5, 845, 960, 1.0)],
+        "text": [(0, 2.6, "Bedtime.|*One more story.*"), (2.7, 5.6, "One more set,|*very quietly*"),
+                 (5.7, 9.5, "He'll be too big|for this *one day*")]},
     "garage-dawn": {
         "scene": "garage-dawn", "clip": "garage-dawn-clip", "clip_at": 5.0, "title_y": 215, "length": 12.0, "dust": "gold", "notes": "warm",
         "camera": [(0, 900, 1060, 1.5), (2.8, 880, 1040, 1.42), (5.0, 540, 960, 1.0), (12, 540, 960, 1.0)],
@@ -222,16 +258,17 @@ def boss_bar(frame, name, frac, alpha):
     frame.alpha_composite(faded(layer, alpha), (0, 560))
 
 
-def load_clip(name, start=0):
+def load_clip(name, start=0, crop=H):
+    """Frames of a clip. "crop" keeps only the top rows (and the matching middle columns), scaled back up."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-i", str(ART / f"{name}.mp4"),
-                          "-vf", f"fps={FPS},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                          "-vf", f"fps={FPS},scale={W}:{H},crop={crop * W // H // 2 * 2}:{crop}:(iw-ow)/2:0,scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          capture_output=True, check=True).stdout
     size = W * H * 3
     return len(raw) // size, lambda i: Image.frombuffer("RGB", (W, H), raw[i * size:(i + 1) * size])
 
 
 def clip_reel(spec):
-    n, get = load_clip(spec["clip"], spec["start"])
+    n, get = load_clip(spec["clip"], spec["start"], spec.get("crop", H))
     hold, play = spec["hold"], n / FPS
     length = hold + play + spec["tail"]
     hit = hold + spec["impact"] - spec["start"]
