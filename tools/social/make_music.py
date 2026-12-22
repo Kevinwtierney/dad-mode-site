@@ -137,7 +137,8 @@ def clap():
 
 
 DRUMS = {"k": (kick(), .38), "t": (tom(), .38), "s": (snare(), .4), "c": (clap(), .5),
-         "h": (hiss(.05, 90), .16), "o": (hiss(.16, 22), .14), "w": (partials(900, 2600, (1, .5)) * env(2600, .001, 60), .2)}
+         "h": (hiss(.05, 90), .16), "o": (hiss(.16, 22), .14), "w": (partials(900, 2600, (1, .5)) * env(2600, .001, 60), .2),
+         "j": (hiss(.12, 30) + .15 * partials(3100, int(RATE * .12), (1, .7)) * env(int(RATE * .12), .001, 25), .22)}   # j: sleigh bells
 
 # ---------- tracks ----------
 # bpm, steps per beat, swing, then parts: (instrument, volume, "one token per step"). "." rests, "-" holds the note,
@@ -189,6 +190,45 @@ TRACKS = {
         (brass, .26, "c4+g4 - - - - - eb5 - ab4+c5 - - - - - . . f4+c5 - - - - - ab5 - g4+b4+d5 - - - - - . ."),
         (strings, .14, "c2 - - - - - - - ab1 - - - - - - - f2 - - - - - - - g2 - - - - - - -")],
         drums="t..t.tt."),
+    # surf-rock showdown, E minor
+    "surf": dict(bpm=152, sub=2, swing=0, room=.22, parts=[
+        (uke, .34, "e4 e4 g4 e4 b4 e4 a4 g4 e4 e4 g4 e4 d5 b4 a4 g4 a4 a4 c5 a4 e5 a4 d5 c5 b4 b4 d#5 b4 f#5 d#5 b4 a4"),
+        (bass, .28, "e2 . e2 b2 e2 . g2 b2 e2 . e2 b2 e2 . d3 b2 a2 . a2 e3 a2 . c3 e3 b2 . b2 f#3 b2 . a2 f#2"),
+        (brass, .10, ". . . . . . . . . . . . . . e4+g4+b4 - . . . . . . a4+c5+e5 - . . . . b4+d#5+f#5 - . .")],
+        drums="khsskhsh"),
+    # sunrise piano, D major
+    "sunrise": dict(bpm=76, sub=2, swing=0, room=.3, parts=[
+        (piano, .22, "d4 a4 d5 f#5 e5 d5 a4 f#4 b3 f#4 b4 d5 c#5 b4 f#4 d4 g3 d4 g4 b4 a4 g4 d4 b3 a3 e4 a4 c#5 e5 c#5 a4 e4"),
+        (strings, .08, "f#4+a4 - - - - - - - d4+f#4 - - - - - - - g4+b4 - - - - - - - e4+a4 - - - - - - -"),
+        (bass, .20, "d2 - - - - - - - b1 - - - - - - - g2 - - - - - - - a2 - - - - - - -")],
+        drums=""),
+    # sleigh ride of its own, G major
+    "sleigh": dict(bpm=138, sub=2, swing=.1, room=.18, parts=[
+        (box, .24, "d5 . g5 . b5 a5 g5 . e5 . a5 . c6 . b5 . a5 . f#5 . d5 e5 f#5 . g5 . b5 . g5 . . ."),
+        (pluck, .24, "g2 . d3+g3+b3 . g2 . d3+g3+b3 . c3 . e3+g3+c4 . c3 . e3+g3+c4 . d3 . f#3+a3+c4 . d3 . f#3+a3+c4 . g2 . d3+g3+b3 . d3 . d3+g3+b3 ."),
+        (strings, .06, "b4 - - - - - - - c5 - - - - - - - a4 - - - - - - - b4 - - - - - - -")],
+        drums="j.jjj.jj"),
+    # sneaky kitchen swing, C minor
+    "kitchen": dict(bpm=132, sub=2, swing=.3, room=.12, parts=[
+        (brass, .15, "g4 . . eb5 . d5 c5 . . . g4 . bb4 - . . ab4 . . c5 . bb4 ab4 . . . f4 . g4 - . ."),
+        (bass, .32, "c2 . eb2 . g2 . a2 . bb2 . a2 . g2 . eb2 . f2 . ab2 . c3 . d3 . g2 . b2 . d3 . b2 ."),
+        (piano, .10, ". . . eb4+g4+bb4 . . . . . . . eb4+g4+bb4 . . . . . . . ab4+c5+eb5 . . . . . . . f4+b4+d5 . . . .")],
+        drums="h.shh.sh"),
+    # neon training montage, A major
+    "montage": dict(bpm=116, sub=4, swing=0, room=.18, parts=[
+        (bass, .24, "a2 a2 a2 a2 a2 a2 a2 a2 a2 a2 a2 a2 a2 a2 a2 a2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 f#2 "
+                    "d2 d2 d2 d2 d2 d2 d2 d2 d2 d2 d2 d2 d2 d2 d2 d2 e2 e2 e2 e2 e2 e2 e2 e2 e2 e2 e2 e2 e2 e2 e2 e2"),
+        (brass, .13, "e5 - - - - - c#5 - e5 - f#5 - - - - - a5 - - - - - f#5 - e5 - c#5 - - - - - "
+                     "d5 - - - - - f#5 - a5 - b5 - - - - - g#5 - - - - - e5 - b4 - e5 - - - - -"),
+        (pad, .06, "a3+c#4+e4 - - - - - - - - - - - - - - - f#3+a3+c#4 - - - - - - - - - - - - - - - "
+                   "d4+f#4+a4 - - - - - - - - - - - - - - - e4+g#4+b4 - - - - - - - - - - - - - - -")],
+        drums="k...s...k.k.s..."),
+    # superhero march, Eb major
+    "cape": dict(bpm=108, sub=2, swing=0, room=.25, parts=[
+        (brass, .20, "eb4 . bb4 - - - g4 bb4 eb5 - - - d5 c5 bb4 - ab4 . c5 - - - bb4 ab4 bb4 - - - - - . ."),
+        (strings, .10, "g3+bb3 - - - - - - - g3+c4 - - - - - - - ab3+c4 - - - - - - - f3+bb3 - - - - - - -"),
+        (bass, .28, "eb2 . . eb2 bb1 . eb2 . c2 . . c2 g2 . c2 . ab1 . . ab1 eb2 . ab1 . bb1 . . bb1 f2 . bb1 .")],
+        drums="k.ssk.s."),
     # bedtime waltz, G major
     "lullaby": dict(bpm=84, sub=2, swing=0, room=.3, parts=[
         (box, .24, "d5 - b5 - a5 - g5 - - - d5 - e5 - g5 - c6 - b5 - - - . . d5 - b5 - a5 - g5 - - - e5 - d5 - f#5 - a5 - g5 - - - . ."),

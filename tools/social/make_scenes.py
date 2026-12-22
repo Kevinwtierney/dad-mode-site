@@ -36,13 +36,13 @@ RATE = 44100
 # "then" is a second clip that carries on from the first one's last frame. "music" names a track in make_music.py.
 REELS = {
     "boss-laundry": {
-        "clip": "boss-laundry-clip", "start": 0.55, "hold": 2.0, "tail": 3.0, "impact": 1.6, "boss": "LAUNDRY · LVL 99",
+        "music": "surf", "clip": "boss-laundry-clip", "start": 0.55, "hold": 2.0, "tail": 3.0, "impact": 1.6, "boss": "LAUNDRY · LVL 99",
         "text": [(0, 3.0, "Tonight's final boss: *the laundry*"), (5.5, 9, "Next boss: *folding it*")]},
     "boss-leftovers": {
-        "clip": "boss-leftovers-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 2.05, "boss": "LEFTOVERS · LVL 99",
+        "music": "kitchen", "clip": "boss-leftovers-clip", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 2.05, "boss": "LEFTOVERS · LVL 99",
         "text": [(0, 3.0, "Dec 27 boss fight: *the leftovers*"), (6.1, 9.9, "Which boss is *winning* at your house?")]},
     "level-up": {
-        "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.4, "impact": 2.45, "stamp": "LEVEL 10",
+        "music": "montage", "clip": "level-up-clip", "start": 0, "hold": 1.6, "tail": 3.4, "impact": 2.45, "stamp": "LEVEL 10",
         "text": [(0, 2.8, "One workout away from *Level 10*"), (6.1, 9.9, "What would *you* level up first?")]},
     "boss-snooze": {
         "clip": "boss-snooze-clip", "then": "boss-snooze-clip-2", "start": 0, "hold": 2.0, "tail": 3.0, "impact": 1.97, "crop": 1738,
@@ -91,18 +91,18 @@ REELS = {
         "text": [(0, 2.6, "Bedtime.|*One more story.*"), (2.7, 5.6, "One more set,|*very quietly*"),
                  (5.9, 9.0, "Escape attempt:|*failed*"), (9.2, 13.2, "He'll be too big|for this *one day*")]},
     "garage-dawn": {
-        "scene": "garage-dawn", "clip": "garage-dawn-clip", "clip_at": 5.0, "title_y": 215, "length": 12.0, "dust": "gold", "notes": "warm",
+        "music": "sunrise", "scene": "garage-dawn", "clip": "garage-dawn-clip", "clip_at": 5.0, "title_y": 215, "length": 12.0, "dust": "gold", "notes": "warm",
         "camera": [(0, 900, 1060, 1.5), (2.8, 880, 1040, 1.42), (5.0, 540, 960, 1.0), (12, 540, 960, 1.0)],
         "text": [(0, 3.0, "5:42 AM. *Nobody's watching.*"), (3.2, 5.2, "Look again."),
                  (5.5, 8.4, "He won't remember your PR."), (8.5, 12, "He'll remember *you showed up.*")]},
     "crayon-hero": {
-        "scene": "crayon-hero", "length": 11.0, "dust": "gold", "notes": "warm",
+        "music": "cape", "scene": "crayon-hero", "length": 11.0, "dust": "gold", "notes": "warm",
         "camera": [(0, 1060, 1000, 1.25), (3.2, 1040, 1000, 1.3), (5.2, 440, 1000, 1.25), (7.6, 440, 1000, 1.3),
                    (9.2, 640, 960, 1.0), (11, 640, 960, 1.02)],
         "text": [(0, 3.2, "What you see: *4 lunches, 5 hours of sleep*"), (4.8, 7.6, "What *they* see."),
                  (8.2, 11, "Send this to a dad who *needs it*")]},
     "christmas-carry": {
-        "scene": "christmas-carry", "clip": "christmas-carry-clip", "clip_at": 2.0, "title_y": 190, "length": 9.5, "dust": "gold", "notes": "bells",
+        "music": "sleigh", "scene": "christmas-carry", "clip": "christmas-carry-clip", "clip_at": 2.0, "title_y": 190, "length": 9.5, "dust": "gold", "notes": "bells",
         "camera": [(0, 768, 960, 1.08), (2.0, 768, 960, 1.0), (9.5, 768, 960, 1.0)],
         "text": [(0, 2.0, "Christmas Eve workout:"), (2.0, 4.8, "Loaded carry. *3 kids, 1 staircase.*"),
                  (4.9, 7.2, "Rest 30 seconds. Then *build the bike.*"), (7.3, 9.5, "Tag a dad on *stair duty*")]},
