@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dad Mode: Fitness Quest | Level up your dad bod</title>
-  <meta name="description" content="Dad Mode turns your workouts, steps and meals into XP, levels, streaks and badges, and your dad gets fitter as you do. Works with Apple Watch, Speediance and anything that syncs to Apple Health. Coming soon to iPhone.">
+  <meta name="description" content="Dad Mode is a fitness game for busy dads: 15, 30 or 45-minute workouts that still count, with XP, levels, streaks and badges. Log sets from your Apple Watch or Lock Screen, and sync Speediance and anything else in Apple Health. Coming soon to iPhone.">
   <meta property="og:title" content="Dad Mode: Fitness Quest">
-  <meta property="og:description" content="Your workouts and meals turn into XP, levels, streaks and badges. Built for busy dads. Coming soon to iPhone.">
+  <meta property="og:description" content="Short workouts that count. Your workouts and meals turn into XP, levels, streaks and badges. Built for busy dads. Coming soon to iPhone.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://kevinwtierney.github.io/dad-mode-site/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/icon-64.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261218">
+  <link rel="stylesheet" href="assets/style.css?v=20261224">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -31,6 +31,11 @@
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M12 10v2.5l1.5 1"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-kid" viewBox="0 0 24 24"><circle cx="8" cy="5" r="2"/><circle cx="16.5" cy="9" r="1.6"/><path d="M8 8v6M5 11h6M8 14l-2 7M8 14l2 7M16.5 11.5v4.5M15 21l1.5-5 1.5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3zm3 4a2 2 0 0 1 1 3.7V20h-2v-2.3A2 2 0 0 1 12 14z"/></symbol>
   </svg>
 
@@ -51,7 +56,7 @@
         <div>
           <span class="chip">Free iPhone beta on TestFlight</span>
           <h1>Dad Mode:<br><span class="on">On.</span></h1>
-          <p class="lede">Every workout, step and logged meal turns into XP, levels, streaks and badges. Your cartoon dad gets fitter as you level up. It fits around nap times, school runs and late nights, and it never makes you start over.</p>
+          <p class="lede">Short workouts that count. Pick 15, 30 or 45 minutes and Dad Mode builds the plan around nap times and school runs. Every workout, step and meal earns XP, levels, streaks and badges, and your cartoon dad gets fitter as you level up. A missed day never wipes you out.</p>
           <p class="beta"><a class="btn" href="https://testflight.apple.com/join/4w9hrBje" rel="noopener">Get the free beta on TestFlight</a></p>
           <p class="form-note beta-note">Opens Apple's TestFlight app on your iPhone. Not ready yet? Get one email on App Store launch day:</p>
           <form class="waitlist" data-source="hero" novalidate>
@@ -63,7 +68,7 @@
           <p class="form-note">One email when the app launches. No spam, ever. <a href="privacy/#waitlist">How we handle it</a>.</p>
         </div>
 
-        <div class="phone" role="img" aria-label="The Dad Mode Today screen: a greeting with a 6-week streak, the week strip, today's mission card with the cartoon dad, fuel and steps tiles, and the level bar.">
+        <div class="phone" role="img" aria-label="The Dad Mode Today screen: a greeting with a 6-week streak, the week strip, today's mission card with the cartoon dad, an Only got 15? shortcut, and fuel and steps tiles.">
           <div class="screen">
             <div class="statusbar"><span>9:41</span><span class="island"></span><span>●●● ▮</span></div>
             <div class="app">
@@ -78,12 +83,17 @@
               <div class="olive mission">
                 <img class="dad" src="assets/img/dad-2.webp" alt="">
                 <div class="txt">
-                  <span class="lbl">Today's mission</span>
+                  <span class="lbl">Today's mission · Wk 3</span>
                   <h2 class="h">Upper Body Day</h2>
-                  <small>6 moves · 35 min</small>
+                  <small>6 moves · 30 min</small>
                   <span class="xp">+120 XP</span>
                   <span class="go">Start workout</span>
                 </div>
+              </div>
+              <div class="card short15">
+                <span class="ic"><svg><use href="#i-timer"/></svg></span>
+                <div><b>Only got 15?</b><small>The big moves, two sets each. Still counts.</small></div>
+                <span class="chev">›</span>
               </div>
               <div class="tiles">
                 <div class="card tile">
@@ -98,10 +108,6 @@
                   <span class="num big">7,890</span>
                   <div class="bars"><span style="height:40%"></span><span style="height:62%"></span><span style="height:35%"></span><span style="height:80%"></span><span class="on" style="height:100%"></span><span class="off" style="height:10%"></span><span class="off" style="height:10%"></span></div>
                 </div>
-              </div>
-              <div class="card levelcard">
-                <div class="top"><span class="lbl">Level 12</span><span><b>1,240</b> / 1,800 XP</span></div>
-                <div class="xpbar"><span></span></div>
               </div>
             </div>
             <div class="tabfade"></div>
@@ -123,12 +129,15 @@
         <h2>Built for dads <span class="on">short on time</span></h2>
         <p class="section-lede">No new gadgets, no starting from zero. Dad Mode works with the gear you already own and rewards showing up.</p>
         <div class="grid">
-          <div class="card feature"><div class="ic"><svg><use href="#i-flag"/></svg></div><h3>Today's mission</h3><p>Open the app and your next workout is waiting, picked from your program. One tap starts it. Bigger plans count weeks, not days, so a sick kid won't break your streak.</p></div>
+          <div class="card feature"><div class="ic"><svg><use href="#i-flag"/></svg></div><h3>Today's mission</h3><p>Your next workout is waiting, picked from your program. Short on time? <b>Only got 15?</b> runs the big moves, two sets each. Kid woke up mid-workout? Tap <b>Kid's awake</b> to wrap up early, and it still counts for your week.</p></div>
+          <div class="card feature"><div class="ic"><svg><use href="#i-sound"/></svg></div><h3>A coach in your ears</h3><p>A chime when your rest is over, even in Silent mode. With AirPods in, a voice calls the next set. Your set sits on the Lock Screen, so you can check it off without unlocking.</p></div>
+          <div class="card feature"><div class="ic"><svg><use href="#i-watch"/></svg></div><h3>Apple Watch app</h3><p>Leave the phone in the bag. Log sets from your wrist with the crown, see your heart rate zone live, and feel a tap when rest is up. The workout saves to Apple Health on its own.</p></div>
+          <div class="card feature"><div class="ic"><svg><use href="#i-dumbbell"/></svg></div><h3>Programs that progress</h3><p>Tell it your days, minutes and gear and it builds the program, then raises the weight when you're ready. Start from a blank program, or take on Boot Camp Dad with a fitness test every 4 weeks.</p></div>
+          <div class="card feature"><div class="ic"><svg><use href="#i-kid"/></svg></div><h3>Lifted: two toddlers</h3><p>Add your kids' weights and the finish screen tells you what you just lifted in kids. New records get called out as they happen. Kids' names and weights never leave your iPhone.</p></div>
           <div class="card feature"><div class="ic"><svg><use href="#i-heart"/></svg></div><h3>Syncs with your gear</h3><p>Apple Watch, Speediance and anything else that writes to Apple Health count automatically. Your first sync imports 30 days, so you start with a level, not a zero. Double-logged workouts are merged.</p></div>
-          <div class="card feature"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3>XP for real effort</h3><p>Minutes, miles, heart rate, sets, steps and meals all earn XP, plus weekly quests and a Monday recap. XP never goes down, so a rough week never wipes out your progress.</p></div>
-          <div class="card feature"><div class="ic"><svg><use href="#i-dumbbell"/></svg></div><h3>Programs that progress</h3><p>Tell it your days, time and gear and it builds the program, then raises the weight when you're ready. Or take on Boot Camp Dad, with a fitness test every 4 weeks.</p></div>
-          <div class="card feature"><div class="ic"><svg><use href="#i-fork"/></svg></div><h3>Fuel in seconds</h3><p>Search foods, scan a barcode or tap the + button to log fast. A fuel ring shows calories and protein left for the day.</p></div>
-          <div class="card feature"><div class="ic"><svg><use href="#i-trophy"/></svg></div><h3>The dad board</h3><p>A weekly leaderboard with a podium that resets every Monday, split by level so beginners aren't ranked against veterans. You show up only as a handle you pick.</p></div>
+          <div class="card feature"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3>XP for real effort</h3><p>Minutes, sets, records, steps and meals all earn XP, plus weekly quests and a daily bonus quest. Streaks count weeks, not days, with 2 freezes a month. XP never goes down.</p></div>
+          <div class="card feature"><div class="ic"><svg><use href="#i-fork"/></svg></div><h3>Fuel in seconds</h3><p>Search foods, scan a barcode, or save your meal prep and regular meals for one-tap logging. A fuel ring shows calories and protein left for the day.</p></div>
+          <div class="card feature"><div class="ic"><svg><use href="#i-trophy"/></svg></div><h3>The dad board</h3><p>A weekly leaderboard with a podium that resets every Monday, split by level so beginners aren't ranked against veterans. Join when you're ready, as a handle you pick.</p></div>
         </div>
       </div>
     </section>
@@ -183,14 +192,46 @@
       </div>
     </section>
 
+    <section id="pro">
+      <div class="wrap">
+        <span class="lbl">Free and Pro</span>
+        <h2>The whole game <span class="on">is free</span></h2>
+        <p class="section-lede">Logging, programs, XP and the leaderboard never cost a thing. Pro is an optional upgrade for dads who want to get stronger on the time they've got.</p>
+        <div class="plans">
+          <div class="card plan">
+            <h3>Free</h3>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Workout logging, programs and Boot Camp Dad</li>
+              <li><svg><use href="#i-check"/></svg>XP, levels, ranks, badges and quests, plus a daily bonus quest</li>
+              <li><svg><use href="#i-check"/></svg>Streaks with 2 freezes a month</li>
+              <li><svg><use href="#i-check"/></svg>The Only got 15? and Kid's awake buttons, and the voice coach</li>
+              <li><svg><use href="#i-check"/></svg>Food logging with unlimited saved meals and meal prep</li>
+              <li><svg><use href="#i-check"/></svg>The weekly dad board and all five looks</li>
+            </ul>
+          </div>
+          <div class="card plan pro">
+            <h3>Pro</h3>
+            <ul>
+              <li><svg><use href="#i-check"/></svg><span><b>Adaptive plan.</b> Every Monday your weights, sets and schedule adjust to the week you had, with the reason why.</span></li>
+              <li><svg><use href="#i-check"/></svg><span><b>Strength progress.</b> A chart for every lift, your estimated 1-rep max, all-time records and stalled lifts.</span></li>
+              <li><svg><use href="#i-check"/></svg><span><b>Monday coach recap.</b> What improved, what slipped, and one thing to focus on this week.</span></li>
+              <li><svg><use href="#i-check"/></svg><span><b>12-week trends.</b> Weekly XP, workout minutes and protein.</span></li>
+              <li><svg><use href="#i-check"/></svg><span><b>Pro looks.</b> Two Pro outfits for your dad and a gold crown.</span></li>
+            </ul>
+            <p class="fine">Monthly or yearly, billed by Apple. Prices are shown in the app. <a href="terms/#subscriptions">Subscription terms</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="wrap">
         <div class="card privacy-band">
           <div class="ic"><svg><use href="#i-lock"/></svg></div>
           <div>
             <span class="lbl">Privacy</span>
-            <h2>Your health data <span class="on">stays on your phone</span></h2>
-            <p class="section-lede" style="margin-bottom:0">Dad Mode reads Apple Health on your iPhone and does the scoring there. Your workouts, heart rate, body measurements and food log are never sent to our servers or synced to iCloud. They're never sold and never used for ads. The leaderboard only sees your handle, avatar, level and weekly XP. <a href="privacy/">Read the privacy policy</a>.</p>
+            <h2>Your health data <span class="on">stays with you</span></h2>
+            <p class="section-lede" style="margin-bottom:0">Dad Mode reads Apple Health on your iPhone and does the scoring there. Your workouts, heart rate, body measurements, food log and kids' details stay on your iPhone and Apple Watch. They're never sent to our servers or synced to iCloud. They're never sold and never used for ads. If you join the leaderboard, it sees only your handle, avatar, level and weekly XP. <a href="privacy/">Read the privacy policy</a>.</p>
           </div>
         </div>
       </div>
@@ -224,7 +265,7 @@
     </div>
   </footer>
 
-  <script src="assets/config.js?v=20261218"></script>
-  <script src="assets/waitlist.js?v=20261218"></script>
+  <script src="assets/config.js?v=20261224"></script>
+  <script src="assets/waitlist.js?v=20261224"></script>
 </body>
 </html>
