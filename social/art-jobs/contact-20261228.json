@@ -1,0 +1,14 @@
+{
+  "out": "social/art/motion-test-20261228",
+  "max_cents": 15,
+  "images": [
+    {
+      "name": "contact",
+      "kind": "video",
+      "first": "marketing/assets/motion-test/contact.jpg",
+      "model": "gen4_turbo",
+      "seconds": 3,
+      "prompt": "The soccer ball immediately flies from the kicking foot fast through the air to the goalkeeper. The goalkeeper catches the flying ball with both hands at his chest. Single continuous shot, stationary camera, strong fluid movement."
+    }
+  ]
+}
