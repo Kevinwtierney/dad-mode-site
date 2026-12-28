@@ -27,8 +27,9 @@ TEXT = {
 }
 LOW_TITLE = {"couch": 7.6}           # from here the dad stands up into the usual title spot, so the title moves down
 # Parts of a clip to play in order: (from, to, zoom). The phone turns into a dumbbell and a second one pops up
-# in couch-2-clip, so those moments are cut out. The curl plays forward, then backward, which looks like two reps.
-PARTS = {"couch-2-clip": [(0, 0.6, 1), (1.05, 1.6, 1.2), (2.25, 3.87, 1), (3.87, 2.25, 1)]}
+# in couch-2-clip, so the shot starts after the first
+# and cuts closer over the second. The whole rise stays wide. The curl plays forward, then backward: two reps.
+PARTS = {"couch-2-clip": [(0.8, 1.95, 1), (2.25, 3.88, 1.25), (3.88, 2.25, 1.25)]}
 LINES = {"couch": (9.9, 'DM "BETA" to try it'), "game": None}
 
 
