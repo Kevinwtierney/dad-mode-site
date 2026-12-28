@@ -1,0 +1,41 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 206,
+ "images": [
+  {
+   "kind": "video",
+   "name": "couch-1-clip",
+   "first": "social/art/workout/couch-1-first.jpg",
+   "seconds": 4,
+   "prompt": "The tired cartoon dad glances back at the couch, gives in, bends his knees and sinks down into the soft couch behind him, still holding the dumbbell and the phone. He melts back into the cushions with a long, relieved sigh, sits still, then looks at the camera with a guilty face. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "couch-2-clip",
+   "first": "social/art/workout/couch-2-first.jpg",
+   "seconds": 4,
+   "prompt": "The cartoon dad looks at his phone, raises his eyebrows and nods with determination. He sets the phone down on the couch, stands up tall in front of the couch with the dumbbell, does one smooth, controlled biceps curl and smiles proudly at the camera. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "game-1-clip",
+   "first": "social/art/workout/game-1-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene. The dad starts to pick up the game controller, notices his young son beside him, looks at the soccer ball and then at the small cartoon child's hopeful face. He puts the controller back down on the table, breaks into a big grin and nods. The child bounces with excitement, hugging the ball. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "game-2-clip",
+   "first": "social/art/workout/game-2-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene at golden hour. The young son, a small cartoon child, takes a step and kicks the soccer ball toward the goal. The dad dives sideways, catches the ball in both arms, lands softly on the grass and laughs, holding up the ball. The child throws both arms in the air. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  },
+  {
+   "kind": "video",
+   "name": "game-3-clip",
+   "first": "social/art/workout/game-3-first.jpg",
+   "seconds": 4,
+   "prompt": "Painted cartoon scene at golden hour. The young son, a small cartoon child, runs the last steps to his dad and gives him a big hug around the neck. The dad wraps his arms around him, closes his eyes for a moment and laughs happily. They sway gently. Grass moves in the breeze. Smooth, high quality animated film motion, one continuous shot, camera almost still. Everyone keeps the same look and clothes. The top of the picture stays simple. No text."
+  }
+ ]
+}
