@@ -1,0 +1,51 @@
+{
+ "out": "social/art/workout",
+ "max_cents": 25,
+ "images": [
+  {
+   "name": "couch-1-tall",
+   "engine": "gpt2",
+   "refs": [
+    "social/art/refs/couch-1.jpg",
+    "social/art/workout/full-body.png"
+   ],
+   "prompt": "Repaint the scene from the first reference image as a tall picture that shows more of the room or yard above and below, with the same people, clothes, light and colors. The dad has the same face as in the reference images: short dark brown hair, stubble, gray t-shirt with the same small lime ring logo, charcoal shorts, gray sneakers with lime green accents and a slight dad belly (not ripped). He stands right in front of a big dark couch in a cozy lamp-lit living room at night, tired, one dumbbell hanging from one hand and a phone in the other, about to sit down. His whole body is visible. Keep all people and important objects inside the middle 60 percent of the width. The top third of the picture is simple and uncluttered for a title, with all heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth, cinematic light, rim light, rich texture. Clearly a cartoon, not a photo. Tall portrait composition. No brand names, no watermark."
+  },
+  {
+   "name": "couch-2-tall",
+   "engine": "gpt2",
+   "refs": [
+    "social/art/refs/couch-2.jpg",
+    "social/art/workout/full-body.png"
+   ],
+   "prompt": "Repaint the scene from the first reference image as a tall picture that shows more of the room or yard above and below, with the same people, clothes, light and colors. The dad has the same face as in the reference images: short dark brown hair, stubble, gray t-shirt with the same small lime ring logo, charcoal shorts, gray sneakers with lime green accents and a slight dad belly (not ripped). He sits on the edge of the dark couch in the lamp-lit living room at night, elbows on his knees, one dumbbell in one hand, looking at the phone in his other hand. His whole body is visible. Keep all people and important objects inside the middle 60 percent of the width. The top third of the picture is simple and uncluttered for a title, with all heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth, cinematic light, rim light, rich texture. Clearly a cartoon, not a photo. Tall portrait composition. No brand names, no watermark."
+  },
+  {
+   "name": "game-1-tall",
+   "engine": "gpt2",
+   "refs": [
+    "social/art/refs/game-1.jpg",
+    "social/art/workout/full-body.png"
+   ],
+   "prompt": "Repaint the scene from the first reference image as a tall picture that shows more of the room or yard above and below, with the same people, clothes, light and colors. The dad has the same face as in the reference images: short dark brown hair, stubble, gray t-shirt with the same small lime ring logo, charcoal shorts, gray sneakers with lime green accents and a slight dad belly (not ripped). He sits on a couch in a sunny living room, reaching for a plain black game controller on the coffee table. His young son, in a navy cap and blue t-shirt, stands close beside him hugging a soccer ball and looks up at him hopefully. Keep all people and important objects inside the middle 60 percent of the width. The top third of the picture is simple and uncluttered for a title, with all heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth, cinematic light, rim light, rich texture. Clearly a cartoon, not a photo. Tall portrait composition. No brand names, no watermark."
+  },
+  {
+   "name": "game-2-tall",
+   "engine": "gpt2",
+   "refs": [
+    "social/art/refs/game-2.jpg",
+    "social/art/workout/full-body.png"
+   ],
+   "prompt": "Repaint the scene from the first reference image as a tall picture that shows more of the room or yard above and below, with the same people, clothes, light and colors. The dad has the same face as in the reference images: short dark brown hair, stubble, gray t-shirt with the same small lime ring logo, charcoal shorts, gray sneakers with lime green accents and a slight dad belly (not ripped). Backyard at golden hour. He crouches ready in front of a small soccer goal, hands on his knees, smiling. His young son, in a navy cap and blue t-shirt, is seen from behind in the foreground, close to the center, about to kick a soccer ball on the grass. Keep all people and important objects inside the middle 60 percent of the width. The top third of the picture is simple and uncluttered for a title, with all heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth, cinematic light, rim light, rich texture. Clearly a cartoon, not a photo. Tall portrait composition. No brand names, no watermark."
+  },
+  {
+   "name": "game-3-tall",
+   "engine": "gpt2",
+   "refs": [
+    "social/art/refs/game-3.jpg",
+    "social/art/workout/full-body.png"
+   ],
+   "prompt": "Repaint the scene from the first reference image as a tall picture that shows more of the room or yard above and below, with the same people, clothes, light and colors. The dad has the same face as in the reference images: short dark brown hair, stubble, gray t-shirt with the same small lime ring logo, charcoal shorts, gray sneakers with lime green accents and a slight dad belly (not ripped). Backyard at golden hour. He sits on the grass in front of a small soccer goal, laughing, arms open, the soccer ball beside him. His young son, in a navy cap and blue t-shirt, runs toward him with open arms, only a step away. Keep all people and important objects inside the middle 60 percent of the width. The top third of the picture is simple and uncluttered for a title, with all heads below it. No text, no letters, no numbers. Premium 3D-look painted cartoon illustration, like a frame from a big-budget animated film: strong depth, cinematic light, rim light, rich texture. Clearly a cartoon, not a photo. Tall portrait composition. No brand names, no watermark."
+  }
+ ]
+}
