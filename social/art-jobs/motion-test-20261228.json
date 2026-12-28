@@ -1,0 +1,22 @@
+{
+  "out": "social/art/motion-test-20261228",
+  "max_cents": 50,
+  "images": [
+    {
+      "kind": "video",
+      "name": "couch",
+      "model": "gen4_turbo",
+      "seconds": 5,
+      "first": "marketing/assets/motion-test/36db.jpg",
+      "prompt": "Locked camera. The seated dad leans forward over his planted feet, pushes into the floor and stands up smoothly, extending both knees and hips. He stands tall and smiles. His right hand holds one black dumbbell down at his side throughout. His shoes stay planted in the same spot on the rug. Same full body wide framing throughout. The couch, lamp and room stay fixed. Natural weight and timing."
+    },
+    {
+      "kind": "video",
+      "name": "soccer",
+      "model": "gen4_turbo",
+      "seconds": 5,
+      "first": "marketing/assets/motion-test/f5ca.jpg",
+      "prompt": "Locked camera. The boy in the foreground kicks the single soccer ball toward Dad. The ball travels straight and fast into Dad’s two hands. Dad bends his knees and catches the ball firmly in both hands, cradles it against his chest and smiles at his son. Clear crisp action, consistent round ball, realistic inertia. The goal and backyard stay still. One unbroken shot."
+    }
+  ]
+}
